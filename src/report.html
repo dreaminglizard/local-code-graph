@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-__NONCE__'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Local Code Graph · 코드 탐색</title>
+<style>
+:root{--paper:#f6f7f9;--ink:#17222f;--soft:#526171;--line:#dce2e7;--teal:#006956;--mint:#ddf5ec;--blue:#345aab;--mono:ui-monospace,Consolas,"Malgun Gothic",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 system-ui,"Malgun Gothic",sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;text-align:left;border:0;padding:0}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d5911a;outline-offset:2px}svg{display:block}header{background:#10272a;color:white;padding:14px 4%;display:flex;align-items:center;gap:14px}header strong{white-space:nowrap;font-size:17px;letter-spacing:-.3px}#project{font:13px var(--mono);opacity:.84;border-left:1px solid #54706f;padding-left:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tag{margin-left:auto;color:#aff0d7;white-space:nowrap;display:flex;gap:7px;align-items:center;font-size:12px}#tag:before{content:'';background:#7cddbd;width:7px;height:7px;border-radius:50%}
+main{max-width:1630px;margin:auto;padding:0 4% 34px}.summary{display:flex;align-items:center;gap:21px;padding:17px 0;flex-wrap:wrap;color:var(--soft);font-size:13px}.summary b{color:var(--ink);font:600 15px var(--mono);margin-left:5px}time{margin-left:auto}.workspace{display:grid;grid-template-columns:minmax(215px,23%) minmax(0,1fr);align-items:start;gap:20px}.box{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.sidebar{position:sticky;top:15px}.searchHead{padding:18px 16px 13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h2{font-size:15px;letter-spacing:-.2px;margin:0}#count,.muted,.tail,small{color:var(--soft);font-size:12px}input[type=search]{width:100%;background:#f6f8fa;border:1px solid #cbd4dd;border-radius:7px;padding:10px 12px;margin-top:12px;min-height:42px;min-width:0}#list{max-height:calc(100vh - 255px);overflow:auto;min-height:160px;padding:0 8px 11px;scrollbar-width:thin}.choice{width:100%;display:block;border-radius:7px;padding:9px 10px;min-height:49px}.choice:hover,.item:hover{background:#f0f4f5}.choice[aria-current=true]{background:var(--mint);color:#005544}.choice span,.node strong,.choice small,.node small,.itemText span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.choice span{font:600 13px/1.6 var(--mono)}.choice small,.node small{font:12px/1.55 var(--mono)}.choice small{direction:rtl;text-align:left;unicode-bidi:plaintext}
+section{min-width:0}.title{padding:22px 24px 18px}.eyebrow{color:var(--teal);font-weight:650;font-size:12px;letter-spacing:.03em}.title h1{font:700 clamp(22px,2.2vw,32px)/1.3 var(--mono);letter-spacing:-.8px;overflow-wrap:anywhere;margin:5px 0 4px}#location{font:13px/1.65 var(--mono);color:var(--soft);overflow-wrap:anywhere}.quiet{border:1px solid #d3dce1;border-radius:7px;padding:7px 12px;min-height:38px;color:#23414b;font-weight:550;font-size:13px;background:white;white-space:nowrap}.quiet:hover{background:#edf4f4}.controls{border-top:1px solid var(--line);padding:12px 24px;background:#fcfdfe}.tabs{display:inline-flex;align-items:center;gap:3px;padding:3px;background:#ebeff3;border-radius:8px}.tabs button{min-height:32px;padding:5px 12px;border-radius:5px;color:var(--soft);font-weight:550;font-size:13px}.tabs button[aria-pressed=true]{background:white;color:#152f35;box-shadow:0 1px 3px #19313020}.check{display:flex;align-items:center;gap:6px;color:#394d60;font-size:13px;cursor:pointer}.check input{accent-color:var(--teal);width:16px;height:16px;margin:0}
+#map{background-color:#fbfcfd;background-image:radial-gradient(#dfe5eb .9px,transparent .9px);background-size:17px 17px;border-block:1px solid var(--line);padding:17px 20px 24px;position:relative}.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) minmax(0,1fr);gap:6.2%;position:relative;z-index:1}.lane{min-width:0;display:flex;flex-direction:column}.lane h3{font-size:12px;color:var(--soft);font-weight:600;margin:0 0 12px;display:flex;gap:7px;align-items:center;justify-content:center}.lane h3 b{font-family:var(--mono);color:var(--ink)}.laneBody{display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:182px;flex:1}.node{position:relative;display:block;width:100%;padding:11px 12px;min-height:66px;border:1px solid #c7d4dc;border-radius:9px;background:white;box-shadow:0 2px 4px #293e4e09}.node strong{font:600 13px/1.7 var(--mono)}.node small{color:#4c6474}.node:hover{border-color:#007c65;background:#edf9f5}.node.chosen{background:#005f51;border-color:#005f51;color:white;box-shadow:0 4px 11px #005f511a;padding:14px}.node.chosen small{color:#c7eee5}.node.chosen strong{white-space:normal;overflow-wrap:anywhere;font-size:15px}.node.test:not(.chosen){border-left:4px solid #5875bc}.node .linkType{font-size:11px;color:#435d69;display:block;margin-top:4px}.empty{color:var(--soft);font-size:13px;text-align:center;padding:18px 4px}.caption{font-size:12px;color:var(--soft);padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 18px}.caption span{display:inline-flex;align-items:center;gap:6px}.key{width:12px;height:3px;background:#79949b;display:inline-block}.key.compiler{background:var(--teal)}.key.test{background:#5875bc}.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bottom{margin-top:18px}.bottom .row{padding:15px 20px;border-bottom:1px solid var(--line)}.bottom select{min-height:36px;background:white;border:1px solid #cfd9e1;border-radius:6px;padding:4px 8px}.item{width:100%;display:grid;grid-template-columns:85px minmax(0,1fr) minmax(110px,30%);align-items:center;border-bottom:1px solid #ebeff2;gap:12px;padding:12px 20px}.item:last-child{border-bottom:0}.itemText{min-width:0}.itemText span{font:600 13px/1.6 var(--mono)}.itemText small{display:block;font:12px/1.5 var(--mono);overflow-wrap:anywhere}.type{font-size:12px;color:var(--teal);font-weight:650}.type.test{color:var(--blue)}.tail{text-align:right;overflow-wrap:anywhere}.footer{color:var(--soft);font-size:12px;padding:18px 2px 0;overflow-wrap:anywhere}.footer p{margin:4px 0}.notice{background:#fff5db;color:#694304;padding:10px 15px;border-radius:7px;margin-bottom:12px}#more{display:block;width:100%;text-align:center;color:var(--teal);font-weight:600;padding:12px}
+@media(max-width:1050px){main{padding-inline:2%}.workspace{gap:13px;grid-template-columns:215px minmax(0,1fr)}.title,.controls{padding-inline:16px}#map{padding-inline:12px}.node{padding:9px}.lanes{gap:5%}.node.chosen{padding:12px}.item{grid-template-columns:72px minmax(0,1fr) 92px;gap:6px;padding:10px 14px}}
+@media(max-width:850px){.workspace{display:flex;flex-direction:column}.workspace>*{width:100%}.sidebar{position:static}.searchHead{padding:11px 15px;display:flex;gap:18px;align-items:center}.searchHead .row{min-width:86px}.searchHead input{margin:0;flex:1}#list{display:none;max-height:240px;min-height:auto}.sidebar:focus-within #list,.sidebar.open #list{display:block}main{padding-inline:3%}.summary{gap:7px 14px}.summary time{width:100%;margin:0}header{padding-inline:3%}#project{display:none}.choice{min-height:48px}.tabs button,.quiet{min-height:42px}.check{min-height:40px}.bottom{margin-top:12px}.item{min-height:55px}}
+@media(max-width:610px){.lanes{display:flex;flex-direction:column;gap:15px}.lane:nth-child(2){order:-1}.laneBody{min-height:0;gap:7px}.lane h3{justify-content:flex-start;margin:0 0 6px 3px}.wires{display:none}#map{padding:13px}.title{padding:16px}.title h1{font-size:21px}.item{grid-template-columns:64px minmax(0,1fr);gap:4px 8px}.tail{grid-column:2;text-align:left}.controls{gap:5px}.node strong,.node small{white-space:normal;overflow-wrap:anywhere}.node{padding:9px 12px}.summary{padding:10px 1px}.summary b{margin-left:2px}.caption{padding:12px}.searchHead{gap:10px}header strong{font-size:15px}#tag{font-size:11px}.node{min-height:54px}.empty{padding:6px 0;text-align:left}.footer{font-size:12px}}
+@media print{.sidebar,.controls,header,.quiet{display:none}.workspace{display:block}.box{break-inside:avoid}.item{break-inside:avoid}.node.chosen{color:black;background:white}.node.chosen small{color:#253b42}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true">
+<path d="M7 7L23 15 7 23M7 7v16" stroke="#79cfb2" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<g stroke="#10272a" stroke-width="2" fill="#b7f4dd"><circle cx="7" cy="7" r="5"/><circle cx="23" cy="15" r="5"/><circle cx="7" cy="23" r="5"/></g></svg>
+<strong>Local Code Graph</strong><span id="project"></span><span id="tag">오프라인 스냅샷</span>
+</header>
+<main>
+<div class="summary" id="summary"></div>
+<div class="notice" id="notice" hidden></div>
+<div class="workspace">
+<aside class="box sidebar">
+  <div class="searchHead"><div class="row"><h2><label for="search">심볼 찾기</label></h2><span id="count"></span></div>
+  <input type="search" id="search" placeholder="이름 또는 경로 검색" autocomplete="off"></div>
+  <div id="list" aria-label="검색 결과"></div>
+</aside>
+<section aria-label="선택한 심볼">
+  <div class="box">
+    <div class="title"><div class="row"><div id="kind" class="eyebrow"></div><button class="quiet" id="reset">처음으로</button></div>
+      <h1 id="title" tabindex="-1"></h1><div id="location"></div>
+    </div>
+    <div class="row controls">
+      <div class="tabs" role="group" aria-label="관계 유형"><button id="calls" aria-pressed="true">호출만</button><button id="all" aria-pressed="false">전체 참조</button></div>
+      <label class="check"><input type="checkbox" id="strict">로컬 검사기가 확인한 연결만</label>
+    </div>
+    <div id="map" aria-label="호출 방향별 연결">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="lanes">
+        <div class="lane"><h3 id="inLabel">호출자</h3><div class="laneBody" id="incoming"></div></div>
+        <div class="lane"><h3>선택한 심볼</h3><div class="laneBody" id="current"></div></div>
+        <div class="lane"><h3 id="outLabel">호출 대상</h3><div class="laneBody" id="outgoing"></div></div>
+      </div>
+    </div>
+    <div class="caption"><span><i class="key compiler"></i> 의미 분석 확인</span><span><i class="key"></i> 구문 분석·외부 색인</span><span><i class="key test"></i> 테스트</span><span id="mapNote"></span></div>
+  </div>
+  <div class="box bottom">
+    <div class="row"><h2 id="detailHeader">연결 위치</h2><select aria-label="목록 내용" id="scope"><option value="all">직접 연결</option><option value="in">호출자·참조자</option><option value="out">호출·참조 대상</option><option value="impact">영향 범위 · 3단계</option><option value="tests">관련 테스트 · 5단계</option></select></div>
+    <div id="details" aria-live="polite"></div>
+  </div>
+  <div class="footer"><p id="footnote"></p><p>정적 분석은 런타임 분기와 동적 호출을 놓칠 수 있습니다. 관련 테스트는 후보이며 실제 실행 결과와 다를 수 있습니다.</p></div>
+</section>
+</div>
+<noscript>이 오프라인 탐색 화면을 보려면 JavaScript를 활성화하세요. 터미널에서도 lcg explore로 같은 정보를 조회할 수 있습니다.</noscript>
+</main>
+<script nonce="__NONCE__">
+'use strict';
+const data=__GRAPH_JSON__;
+const $=id=>document.getElementById(id);
+function el(tag,cls,text) {const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+const fmt=n=>n.toLocaleString('ko-KR'),byId=new Map(data.nodes.map(s=>[s.id,s]));
+const confidence={compiler:'TypeScript',pyright:'Pyright',javac:'javac',kotlin:'Kotlin K2',roslyn:'Roslyn',gotypes:'go/types',rust:'rust-analyzer',scip:'외부 SCIP',scope:'범위',import:'가져오기',qualified:'한정 이름','same-file':'동일 파일',guess:'추정',package:'패키지'};
+const kindNames={file:'파일',function:'함수',method:'메서드',class:'클래스',variable:'변수',property:'속성',type:'타입',interface:'인터페이스',struct:'구조체',selector:'선택자',enum:'열거형'};
+const relNames={call:'호출',type:'타입',extends:'상속',reference:'참조'};
+const all=data.nodes.slice().sort((a,b)=>a.label.localeCompare(b.label,'ko') || a.file.localeCompare(b.file) || a.line-b.line);
+let selected=data.focus,links=[],inward=[],outward=[],mode='calls',maxRows=15;
+const locate=n=>n.file+':'+n.line+(n.end>n.line?'–'+n.end:'');
+const select=id=>{if(!byId.has(id))return;selected=id;maxRows=15;location.hash='symbol='+id;draw();};
+function jump(id){select(id);$('title').focus({preventScroll:true});if(innerWidth<851)$('title').scrollIntoView({block:'start'});}
+function node(n,edge,active=false){
+  const b=el(active?'div':'button','node'+(active?' chosen':'')+(n.test?' test':''));
+  b.append(el('strong','',n.label),el('small','',n.file.split('/').at(-1)+':'+n.line));
+  b.title=n.label+' · '+locate(n);
+  if(edge) {b.dataset.kind=data.verifiedProviders.includes(edge[3])?'compiler':edge[3];b.dataset.provider=edge[3];b.append(el('span','linkType',(relNames[edge[2]]||edge[2])+' · '+(confidence[edge[3]]||edge[3])));}
+  if(!active)b.onclick=()=>jump(n.id);
+  return b;
+}
+function list(){
+  const q=$('search').value.trim().toLowerCase();
+  const hits=all.filter(n=>!q || (n.label+' '+n.file).toLowerCase().includes(q));
+  if(q)hits.sort((a,b)=>Number(!a.label.toLowerCase().startsWith(q))-Number(!b.label.toLowerCase().startsWith(q)));
+  const first=byId.get(selected);
+  if(!q) {hits.splice(hits.indexOf(first),1);hits.unshift(first);}
+  $('count').textContent=fmt(hits.length)+'개';
+  const items=hits.slice(0,150).map(n=>{
+    const b=el('button','choice');b.append(el('span','',n.label),el('small','',locate(n)));
+    b.title=n.label+' · '+locate(n);b.setAttribute('aria-current',String(n.id===selected));
+    b.onclick=()=>{ $('search').value='';jump(n.id);$('list').scrollTop=0;};return b;
+  });
+  if(!items.length) items.push(el('div','empty','일치하는 심볼이 없습니다.'));
+  if(hits.length>150)items.push(el('div','empty','150개까지 표시합니다. 검색어를 추가하세요.'));
+  $('list').replaceChildren(...items);
+}
+function lane(id,rows,name) {
+  const unique=new Map();
+  for(const r of rows)if(!unique.has(r.n.id))unique.set(r.n.id,r);
+  const items=[...unique.values()].slice(0,5).map(r=>node(r.n,r.e));
+  if(!items.length)items.push(el('div','empty','표시할 연결 없음'));
+  $(id).replaceChildren(...items);
+  $(id==='incoming'?'inLabel':'outLabel').replaceChildren(document.createTextNode(name),el('b','',String(unique.size)));
+  return unique.size;
+}
+function impact(depth,tests){
+  const reverse=new Map();
+  for(const e of links){if(!reverse.has(e[1]))reverse.set(e[1],[]);reverse.get(e[1]).push(e);}
+  const found=new Set([selected]),queue=[[selected,0]],results=[];
+  for(const [id,d] of queue) {
+    if(d>=depth)continue;
+    for(const e of reverse.get(id)||[]){
+      if(found.has(e[0]))continue;found.add(e[0]);queue.push([e[0],d+1]);
+      const n=byId.get(e[0]);if(!tests||n.test)results.push({n,e,dir:(d+1)+'단계'});
+    }
+  }
+  return results;
+}
+function details(){
+  const mode=$('scope').value;
+  const rows=mode==='tests'?impact(5,true):mode==='impact'?impact(3,false):mode==='in'?inward:mode==='out'?outward:inward.concat(outward);
+  $('detailHeader').textContent=(mode==='tests'?'테스트 후보':mode==='impact'?'영향받는 심볼':'연결 위치')+' · '+rows.length;
+  const items=rows.slice(0,maxRows).map(({n,e,dir})=>{
+    const b=el('button','item'),m=el('div','itemText');
+    m.append(el('span','',n.label),el('small','',byId.get(e[0]).file+':'+e[4]));
+    b.append(el('div','type'+(n.test?' test':''),dir),m,el('div','tail',(relNames[e[2]]||e[2])+' · '+(confidence[e[3]]||e[3])));
+    b.onclick=()=>jump(n.id);b.title='정의 '+locate(n);return b;
+  });
+  if(rows.length>maxRows){const b=el('button','','더 보기 ('+(rows.length-maxRows)+')');b.id='more';b.onclick=()=>{maxRows+=25;details()};items.push(b);}
+  if(!items.length)items.push(el('div','empty','현재 범위에서 확인된 연결이 없습니다.'));
+  $('details').replaceChildren(...items);
+}
+function wires(){
+  const ns='http://www.w3.org/2000/svg',svg=$('wires');svg.replaceChildren();
+  if(innerWidth<=610)return;
+  const box=svg.getBoundingClientRect();
+  const center=$('current').firstElementChild.getBoundingClientRect();
+  for(const id of ['incoming','outgoing'])for(const b of $(id).querySelectorAll('.node')){
+    const other=b.getBoundingClientRect(),a=id==='incoming'?other:center,z=id==='incoming'?center:other;
+    const x1=a.right-box.left,x2=z.left-box.left,y1=a.top+a.height/2-box.top,y2=z.top+z.height/2-box.top,m=(x1+x2)/2;
+    const p=document.createElementNS(ns,'path');p.setAttribute('d','M '+x1+' '+y1+' C '+m+' '+y1+' '+m+' '+y2+' '+(x2-2)+' '+y2+' M '+(x2-7)+' '+(y2-4)+' L '+(x2-2)+' '+y2+' '+(x2-7)+' '+(y2+4));
+    p.setAttribute('stroke',b.dataset.kind==='compiler'?'#00836c':'#77939e');p.setAttribute('stroke-width','1.7');p.setAttribute('fill','none');svg.appendChild(p);
+  }
+}
+function draw(){
+  if(!byId.has(selected))selected=data.focus;
+  const here=byId.get(selected);
+  $('title').textContent=here.label;$('location').textContent=locate(here);$('kind').textContent=(kindNames[here.kind]||here.kind)+(here.test?' · 테스트':'');
+  $('calls').setAttribute('aria-pressed',String(mode==='calls'));$('all').setAttribute('aria-pressed',String(mode==='all'));
+  links=data.links.filter(e=>(mode==='all'||e[2]==='call')&&(!$('strict').checked||data.verifiedProviders.includes(e[3])));
+  inward=links.filter(e=>e[1]===selected).map(e=>({n:byId.get(e[0]),e,dir:mode==='all'?'참조자':'호출자'}));
+  outward=links.filter(e=>e[0]===selected).map(e=>({n:byId.get(e[1]),e,dir:mode==='all'?'참조 대상':'호출 대상'}));
+  $('current').replaceChildren(node(here,null,true));
+  const i=lane('incoming',inward,mode==='all'?'참조하는 쪽':'호출자');
+  const o=lane('outgoing',outward,mode==='all'?'참조 대상':'호출 대상');
+  $('mapNote').textContent=i>5||o>5?'양쪽 최대 5개 표시 · 아래 목록에서 더 보기':'심볼을 선택해 연결을 따라가세요.';
+  list();details();requestAnimationFrame(wires);
+}
+$('project').textContent=data.project;document.title=data.project+' · Local Code Graph';
+for(const [k,v] of [['파일',data.totals.files],['심볼',data.totals.symbols],['호출 지점',data.totals.calls]]){const n=el('span','',k);n.appendChild(el('b','',fmt(v)));$('summary').appendChild(n);}
+const date=el('time','',new Date(data.indexed).toLocaleString('ko-KR')+' 기준');date.dateTime=data.indexed;$('summary').appendChild(date);
+if(data.partial){$('notice').hidden=false;$('notice').textContent='큰 그래프 중 선택한 지점 주변 '+fmt(data.nodes.length)+'개 항목을 담은 부분 보고서입니다.';}
+$('footnote').textContent='Local Code Graph · '+data.checked+' · 파싱 진단 '+data.totals.warnings+'건 · '+(data.policy==='guesses'?'이름 추정 포함':data.policy==='strict'?'컴파일러 확인만 포함':'이름 추정 제외')+' · 한 쌍의 동일 관계는 대표 위치 한 곳만 표시합니다.';
+$('strict').checked=data.policy==='strict';$('strict').disabled=data.policy==='strict';
+$('search').oninput=list;
+$('search').onkeydown=e=>{if(e.key==='Enter')$('list').querySelector('button')?.click();if(e.key==='Escape'){$('search').value='';$('search').blur();list();}};
+$('scope').onchange=()=>{maxRows=15;details();};
+for(const id of ['calls','all'])$(id).onclick=()=>{mode=id;maxRows=15;draw();};
+$('strict').onchange=draw;
+$('reset').onclick=()=>{$('search').value='';$('scope').value='all';$('strict').checked=data.policy==='strict';mode='calls';select(data.focus);};
+function restore(){const id=Number(new URLSearchParams(location.hash.slice(1)).get('symbol'));selected=byId.has(id)?id:data.focus;draw();}
+window.addEventListener('hashchange',restore);window.addEventListener('resize',wires);
+if('ResizeObserver' in window)new ResizeObserver(wires).observe($('map'));restore();
+</script>
+</body>
+</html>

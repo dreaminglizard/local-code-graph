@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="314" viewBox="0 0 1200 314" role="img" aria-labelledby="title desc">
+  <title id="title">Default function exploration, 192 identical queries</title>
+  <desc id="desc">The local SQLite edition of SpannerCG used 816,765 request and response tokens. Local Code Graph used 176,453, a 78.4 percent reduction. A complete function was found 164 and 172 times, respectively.</desc>
+  <rect width="1200" height="314" rx="18" fill="#101b2c"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#eff6ff">
+    <text x="42" y="55" font-size="30" font-weight="bold">Tool tokens for 192 function lookups</text>
+    <text x="1158" y="55" text-anchor="end" font-size="28" fill="#71edc1" font-weight="bold">−78.4%</text>
+    <g font-size="23" font-weight="600">
+      <text x="43" y="128">SpannerCG</text><text x="43" y="201">Local Code Graph</text>
+      <text x="1158" y="128" text-anchor="end">816,765</text><text x="1158" y="201" text-anchor="end">176,453</text>
+    </g>
+    <g fill="#24354c"><rect x="285" y="101" width="718" height="34" rx="5"/><rect x="285" y="174" width="718" height="34" rx="5"/></g>
+    <rect x="285" y="101" width="718" height="34" rx="5" fill="#a6bcde"/>
+    <rect x="285" y="174" width="155.116" height="34" rx="5" fill="#61e3b6"/>
+    <path d="M43 239H1158" stroke="#374963"/>
+    <text x="43" y="279" font-size="21" fill="#b7c7dc">Local SQLite backends · default explore tools · arguments + responses · o200k_base</text>
+  </g>
+</svg>

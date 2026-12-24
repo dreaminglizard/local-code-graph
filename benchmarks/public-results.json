@@ -1,0 +1,2515 @@
+{
+  "version": "1.4.5",
+  "encoding": "o200k_base",
+  "files": 34,
+  "sourceSha256": "8c1f3675ef59f77771a2be8f0ad2af7ba38e13500916ef371c4ab2920ed3937f",
+  "eligible": 192,
+  "metrics": [
+    {
+      "summary": {
+        "batchSize": 1,
+        "calls": 192,
+        "input": 1329,
+        "rgResponse": 1652,
+        "graphResponse": 1352,
+        "rgTotal": 2981,
+        "graphTotal": 2681,
+        "rgHits": 192,
+        "graphHits": 192,
+        "ambiguous": 14
+      },
+      "batches": [
+        {
+          "names": [
+            "affected"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "analysisNote"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "analyze"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "artifactPath"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "attachEvidence"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "attachScip"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "batchCalls"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "batchJobs"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "build"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "cacheHome"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "cached"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "call"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "catalog"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "changedFiles"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "check"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 18,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "check"
+          ]
+        },
+        {
+          "names": [
+            "checkBindings"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "checkFile"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "checkProgram"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "checkedArchive"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "checkedInputs"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "clipped"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "collect"
+          ],
+          "input": 6,
+          "rg": 9,
+          "graph": 29,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "collect"
+          ]
+        },
+        {
+          "names": [
+            "collectBinding"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "collectImports"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "column"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "compact"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "compactBody"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "compilerPipe"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "conditionalBodies"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "connection"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "context"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 17,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "context"
+          ]
+        },
+        {
+          "names": [
+            "decode"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 19,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "decode"
+          ]
+        },
+        {
+          "names": [
+            "definition"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "describe"
+          ],
+          "input": 6,
+          "rg": 10,
+          "graph": 19,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "describe"
+          ]
+        },
+        {
+          "names": [
+            "describePath"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "directory"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "disposeAll"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "doctor"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "edits"
+          ],
+          "input": 7,
+          "rg": 11,
+          "graph": 8,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "exactValue"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "excerpt"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "execute"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 20,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "execute"
+          ]
+        },
+        {
+          "names": [
+            "exportScip"
+          ],
+          "input": 8,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "extract"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "fail"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 30,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "fail"
+          ]
+        },
+        {
+          "names": [
+            "fileResolver"
+          ],
+          "input": 7,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "findRoot"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "fingerprints"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "finishScip"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "fixedProject"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "focus"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "forbiddenRoot"
+          ],
+          "input": 8,
+          "rg": 9,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "forget"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "formatBatch"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "formatEvidence"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "functionValue"
+          ],
+          "input": 7,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "generatedRust"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "getParser"
+          ],
+          "input": 7,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "goBindings"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "goModule"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "goTool"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "grammarURL"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "graphPath"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "group"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 27,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "group"
+          ]
+        },
+        {
+          "names": [
+            "hashJar"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "idAt"
+          ],
+          "input": 7,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "implementations"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "imported"
+          ],
+          "input": 7,
+          "rg": 11,
+          "graph": 8,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "importedTypes"
+          ],
+          "input": 8,
+          "rg": 9,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "inner"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "integer"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "inventory"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "invocation"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "isWithin"
+          ],
+          "input": 7,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "isolatedEnv"
+          ],
+          "input": 8,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "jars"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "jdk"
+          ],
+          "input": 6,
+          "rg": 9,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "jvmBindings"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "jvmStatus"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinAdapterHash"
+          ],
+          "input": 9,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinAdapterSources"
+          ],
+          "input": 9,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinArchiveSpec"
+          ],
+          "input": 9,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinBindings"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinBuildTools"
+          ],
+          "input": 9,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinClasspath"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinProfile"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinResult"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinToolKey"
+          ],
+          "input": 9,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinVmFlags"
+          ],
+          "input": 9,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "lexiconDelta"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "load"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "loadShards"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "local"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "localPath"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "lookupProject"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "loopMembers"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "mark"
+          ],
+          "input": 6,
+          "rg": 9,
+          "graph": 23,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "mark"
+          ]
+        },
+        {
+          "names": [
+            "matchingInputs"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "membersOf"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "numbered"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "openDb"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "openGraph"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "packages"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "pageText"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "parseFeed"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "parseQueue"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "pathLabels"
+          ],
+          "input": 7,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "pathSites"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "pathText"
+          ],
+          "input": 7,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "persistAnalysis"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "plainSource"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "position"
+          ],
+          "input": 6,
+          "rg": 9,
+          "graph": 26,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "position"
+          ]
+        },
+        {
+          "names": [
+            "prepareLinks"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "prepareWriter"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "previewLabel"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "projects"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "propagate"
+          ],
+          "input": 7,
+          "rg": 11,
+          "graph": 8,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "propertyValue"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "propertyWrites"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "pythonBindings"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "pythonBudget"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "pythonQueue"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "pythonScope"
+          ],
+          "input": 7,
+          "rg": 11,
+          "graph": 8,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "qualifier"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "query"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "range"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "rank"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "rawString"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "readBeforeParse"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "readCurrent"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "readCurrentAsync"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "readKotlinFrame"
+          ],
+          "input": 9,
+          "rg": 12,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "readPage"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "ref"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 27,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "ref"
+          ]
+        },
+        {
+          "names": [
+            "refreshLexicon"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "relation"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 16,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "relation"
+          ]
+        },
+        {
+          "names": [
+            "relativePath"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "release"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "relink"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "render"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "renderBody"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "reportHtml"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "reserveBuilder"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "returnedMembers"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "reusableLayout"
+          ],
+          "input": 8,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "roslynBindings"
+          ],
+          "input": 8,
+          "rg": 12,
+          "graph": 8,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "roslynHome"
+          ],
+          "input": 8,
+          "rg": 12,
+          "graph": 8,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "runGroups"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "runKotlin"
+          ],
+          "input": 8,
+          "rg": 11,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "rustBindings"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "rustTool"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "safeRead"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "scan"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "scanMembers"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "serve"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "serveInput"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "shape"
+          ],
+          "input": 6,
+          "rg": 9,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "shard"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "signals"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "snapshot"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "sourceItems"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "stage"
+          ],
+          "input": 6,
+          "rg": 9,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "stageFacts"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "stamp"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 28,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "stamp"
+          ]
+        },
+        {
+          "names": [
+            "startKotlin"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "stats"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "stem"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "streamBudget"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "streamFirstBuild"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "streamPart"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "sub"
+          ],
+          "input": 6,
+          "rg": 9,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "symbolAt"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "synchronize"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "take"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "targetForCall"
+          ],
+          "input": 8,
+          "rg": 9,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "tool"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "toolStamp"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "toolchain"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "transaction"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "trustedFile"
+          ],
+          "input": 7,
+          "rg": 10,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "tsConfiguration"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "uncertainty"
+          ],
+          "input": 8,
+          "rg": 10,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "useSnapshot"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "validate"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "verifiedKotlinAdapter"
+          ],
+          "input": 9,
+          "rg": 12,
+          "graph": 7,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "warn"
+          ],
+          "input": 6,
+          "rg": 7,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "withServer"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "words"
+          ],
+          "input": 6,
+          "rg": 8,
+          "graph": 20,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": [
+            "words"
+          ]
+        },
+        {
+          "names": [
+            "workerChannel"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "workerCount"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "writeReport"
+          ],
+          "input": 7,
+          "rg": 8,
+          "graph": 5,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "writeTerms"
+          ],
+          "input": 7,
+          "rg": 9,
+          "graph": 6,
+          "rgHits": 1,
+          "graphHits": 1,
+          "ambiguous": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "batchSize": 16,
+        "calls": 12,
+        "input": 609,
+        "rgResponse": 1832,
+        "graphResponse": 1690,
+        "rgTotal": 2441,
+        "graphTotal": 2299,
+        "rgHits": 192,
+        "graphHits": 192,
+        "ambiguous": 14
+      },
+      "batches": [
+        {
+          "names": [
+            "affected",
+            "analysisNote",
+            "analyze",
+            "artifactPath",
+            "attachEvidence",
+            "attachScip",
+            "batchCalls",
+            "batchJobs",
+            "build",
+            "cacheHome",
+            "cached",
+            "call",
+            "catalog",
+            "changedFiles",
+            "check",
+            "checkBindings"
+          ],
+          "input": 47,
+          "rg": 149,
+          "graph": 128,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": [
+            "check"
+          ]
+        },
+        {
+          "names": [
+            "checkFile",
+            "checkProgram",
+            "checkedArchive",
+            "checkedInputs",
+            "clipped",
+            "collect",
+            "collectBinding",
+            "collectImports",
+            "column",
+            "compact",
+            "compactBody",
+            "compilerPipe",
+            "conditionalBodies",
+            "connection",
+            "context",
+            "decode"
+          ],
+          "input": 46,
+          "rg": 148,
+          "graph": 167,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": [
+            "collect",
+            "context",
+            "decode"
+          ]
+        },
+        {
+          "names": [
+            "definition",
+            "describe",
+            "describePath",
+            "directory",
+            "disposeAll",
+            "doctor",
+            "edits",
+            "exactValue",
+            "excerpt",
+            "execute",
+            "exportScip",
+            "extract",
+            "fail",
+            "fileResolver",
+            "findRoot",
+            "fingerprints"
+          ],
+          "input": 45,
+          "rg": 148,
+          "graph": 169,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": [
+            "describe",
+            "execute",
+            "fail"
+          ]
+        },
+        {
+          "names": [
+            "finishScip",
+            "fixedProject",
+            "focus",
+            "forbiddenRoot",
+            "forget",
+            "formatBatch",
+            "formatEvidence",
+            "functionValue",
+            "generatedRust",
+            "getParser",
+            "goBindings",
+            "goModule",
+            "goTool",
+            "grammarURL",
+            "graphPath",
+            "group"
+          ],
+          "input": 51,
+          "rg": 147,
+          "graph": 138,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": [
+            "group"
+          ]
+        },
+        {
+          "names": [
+            "hashJar",
+            "idAt",
+            "implementations",
+            "imported",
+            "importedTypes",
+            "inner",
+            "integer",
+            "inventory",
+            "invocation",
+            "isWithin",
+            "isolatedEnv",
+            "jars",
+            "jdk",
+            "jvmBindings",
+            "jvmStatus",
+            "kotlinAdapterHash"
+          ],
+          "input": 54,
+          "rg": 157,
+          "graph": 128,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "kotlinAdapterSources",
+            "kotlinArchiveSpec",
+            "kotlinBindings",
+            "kotlinBuildTools",
+            "kotlinClasspath",
+            "kotlinProfile",
+            "kotlinResult",
+            "kotlinToolKey",
+            "kotlinVmFlags",
+            "lexiconDelta",
+            "load",
+            "loadShards",
+            "local",
+            "localPath",
+            "lookupProject",
+            "loopMembers"
+          ],
+          "input": 66,
+          "rg": 169,
+          "graph": 131,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "mark",
+            "matchingInputs",
+            "membersOf",
+            "numbered",
+            "openDb",
+            "openGraph",
+            "packages",
+            "pageText",
+            "parseFeed",
+            "parseQueue",
+            "pathLabels",
+            "pathSites",
+            "pathText",
+            "persistAnalysis",
+            "plainSource",
+            "position"
+          ],
+          "input": 49,
+          "rg": 145,
+          "graph": 149,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": [
+            "mark",
+            "position"
+          ]
+        },
+        {
+          "names": [
+            "prepareLinks",
+            "prepareWriter",
+            "previewLabel",
+            "projects",
+            "propagate",
+            "propertyValue",
+            "propertyWrites",
+            "pythonBindings",
+            "pythonBudget",
+            "pythonQueue",
+            "pythonScope",
+            "qualifier",
+            "query",
+            "range",
+            "rank",
+            "rawString"
+          ],
+          "input": 48,
+          "rg": 151,
+          "graph": 123,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "readBeforeParse",
+            "readCurrent",
+            "readCurrentAsync",
+            "readKotlinFrame",
+            "readPage",
+            "ref",
+            "refreshLexicon",
+            "relation",
+            "relativePath",
+            "release",
+            "relink",
+            "render",
+            "renderBody",
+            "reportHtml",
+            "reserveBuilder",
+            "returnedMembers"
+          ],
+          "input": 53,
+          "rg": 150,
+          "graph": 147,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": [
+            "ref",
+            "relation"
+          ]
+        },
+        {
+          "names": [
+            "reusableLayout",
+            "roslynBindings",
+            "roslynHome",
+            "runGroups",
+            "runKotlin",
+            "rustBindings",
+            "rustTool",
+            "safeRead",
+            "scan",
+            "scanMembers",
+            "serve",
+            "serveInput",
+            "shape",
+            "shard",
+            "signals",
+            "snapshot"
+          ],
+          "input": 51,
+          "rg": 163,
+          "graph": 131,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": []
+        },
+        {
+          "names": [
+            "sourceItems",
+            "stage",
+            "stageFacts",
+            "stamp",
+            "startKotlin",
+            "stats",
+            "stem",
+            "streamBudget",
+            "streamFirstBuild",
+            "streamPart",
+            "sub",
+            "symbolAt",
+            "synchronize",
+            "take",
+            "targetForCall",
+            "tool"
+          ],
+          "input": 48,
+          "rg": 151,
+          "graph": 146,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": [
+            "stamp"
+          ]
+        },
+        {
+          "names": [
+            "toolStamp",
+            "toolchain",
+            "transaction",
+            "trustedFile",
+            "tsConfiguration",
+            "uncertainty",
+            "useSnapshot",
+            "validate",
+            "verifiedKotlinAdapter",
+            "warn",
+            "withServer",
+            "words",
+            "workerChannel",
+            "workerCount",
+            "writeReport",
+            "writeTerms"
+          ],
+          "input": 51,
+          "rg": 154,
+          "graph": 133,
+          "rgHits": 16,
+          "graphHits": 16,
+          "ambiguous": [
+            "words"
+          ]
+        }
+      ]
+    }
+  ]
+}

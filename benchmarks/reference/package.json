@@ -1,0 +1,9 @@
+{
+  "name": "lcg-local-comparison",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional local SQLite comparator for the public source benchmark",
+  "dependencies": {
+    "@google-cloud/spannercg": "0.1.19"
+  }
+}

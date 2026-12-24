@@ -1,0 +1,69 @@
+{
+  "name": "local-code-graph",
+  "version": "1.4.5",
+  "description": "Offline, incremental code navigation for coding agents. Trace calls and change impact with a local CLI and MCP server.",
+  "type": "module",
+  "bin": {
+    "lcg": "./bin/lcg.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "files": [
+    "bin",
+    "src",
+    "scripts",
+    "test",
+    "examples",
+    "docs",
+    "licenses",
+    "README.md",
+    "README.ko.md",
+    "OPERATIONS.ko.md",
+    "THIRD_PARTY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "build:kotlin": "node scripts/build-kotlin.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "bench": "node scripts/bench.mjs",
+    "prepare": "node scripts/build-stubs.mjs",
+    "demo": "node scripts/demo.mjs",
+    "pack:offline": "node scripts/pack-offline.mjs",
+    "benchmark": "node benchmarks/navigation.mjs",
+    "benchmark:check": "node benchmarks/navigation.mjs --check",
+    "benchmark:bodies": "node --test benchmarks/body.test.mjs && node benchmarks/bodies.mjs"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "2.17.0",
+    "@repomix/tree-sitter-wasms": "0.1.18",
+    "@scip-code/scip": "0.10.0",
+    "ignore": "7.0.18",
+    "pyright": "1.1.414",
+    "typescript": "5.9.3",
+    "web-tree-sitter": "0.25.10"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/dreaminglizard/local-code-graph#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dreaminglizard/local-code-graph.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dreaminglizard/local-code-graph/issues"
+  },
+  "keywords": [
+    "mcp",
+    "code-graph",
+    "code-navigation",
+    "static-analysis",
+    "codex",
+    "antigravity",
+    "tree-sitter",
+    "sqlite"
+  ],
+  "devDependencies": {
+    "tiktoken": "1.0.22"
+  }
+}

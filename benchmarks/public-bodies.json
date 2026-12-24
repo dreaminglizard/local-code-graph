@@ -1,0 +1,2343 @@
+{
+  "version": "1.4.5",
+  "reference": "0.1.19",
+  "backend": "node-sqlite",
+  "encoding": "o200k_base",
+  "sourceSha256": "8c1f3675ef59f77771a2be8f0ad2af7ba38e13500916ef371c4ab2920ed3937f",
+  "summary": {
+    "all": {
+      "requests": 192,
+      "input": 1137,
+      "spannerCG": {
+        "matched": 164,
+        "response": 815628,
+        "total": 816765
+      },
+      "lcg": {
+        "matched": 172,
+        "response": 175316,
+        "total": 176453
+      }
+    },
+    "bothMatched": {
+      "requests": 154,
+      "input": 933,
+      "spannerCG": {
+        "matched": 154,
+        "response": 652546,
+        "total": 653479
+      },
+      "lcg": {
+        "matched": 154,
+        "response": 137594,
+        "total": 138527
+      }
+    }
+  },
+  "rows": [
+    {
+      "query": "affected",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 8,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 1540,
+        "matched": true
+      }
+    },
+    {
+      "query": "analysisNote",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3585,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 353,
+        "matched": true
+      }
+    },
+    {
+      "query": "analyze",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4620,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 3827,
+        "matched": false
+      }
+    },
+    {
+      "query": "artifactPath",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4932,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 756,
+        "matched": true
+      }
+    },
+    {
+      "query": "attachEvidence",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3690,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1585,
+        "matched": true
+      }
+    },
+    {
+      "query": "attachScip",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 4258,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1379,
+        "matched": true
+      }
+    },
+    {
+      "query": "batchCalls",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5154,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1802,
+        "matched": true
+      }
+    },
+    {
+      "query": "batchJobs",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5208,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 575,
+        "matched": true
+      }
+    },
+    {
+      "query": "build",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3542,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 2558,
+        "matched": false
+      }
+    },
+    {
+      "query": "cacheHome",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4876,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 710,
+        "matched": true
+      }
+    },
+    {
+      "query": "cached",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5334,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 339,
+        "matched": true
+      }
+    },
+    {
+      "query": "call",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4849,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 2848,
+        "matched": true
+      }
+    },
+    {
+      "query": "catalog",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3689,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 903,
+        "matched": true
+      }
+    },
+    {
+      "query": "changedFiles",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5038,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 478,
+        "matched": true
+      }
+    },
+    {
+      "query": "check",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4855,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 35,
+        "matched": false
+      }
+    },
+    {
+      "query": "checkBindings",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4856,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2039,
+        "matched": true
+      }
+    },
+    {
+      "query": "checkFile",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4964,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 473,
+        "matched": true
+      }
+    },
+    {
+      "query": "checkProgram",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4856,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 3068,
+        "matched": false
+      }
+    },
+    {
+      "query": "checkedArchive",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4968,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 836,
+        "matched": true
+      }
+    },
+    {
+      "query": "checkedInputs",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2922,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 949,
+        "matched": true
+      }
+    },
+    {
+      "query": "clipped",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2486,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 201,
+        "matched": true
+      }
+    },
+    {
+      "query": "collect",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4625,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 46,
+        "matched": false
+      }
+    },
+    {
+      "query": "collectBinding",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4238,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 497,
+        "matched": true
+      }
+    },
+    {
+      "query": "collectImports",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4772,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1468,
+        "matched": true
+      }
+    },
+    {
+      "query": "column",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4711,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 385,
+        "matched": true
+      }
+    },
+    {
+      "query": "compact",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3453,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1427,
+        "matched": true
+      }
+    },
+    {
+      "query": "compactBody",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5142,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2135,
+        "matched": true
+      }
+    },
+    {
+      "query": "compilerPipe",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5167,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1228,
+        "matched": true
+      }
+    },
+    {
+      "query": "conditionalBodies",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4832,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 847,
+        "matched": true
+      }
+    },
+    {
+      "query": "connection",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3958,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1630,
+        "matched": true
+      }
+    },
+    {
+      "query": "context",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5196,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 34,
+        "matched": false
+      }
+    },
+    {
+      "query": "decode",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3711,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 36,
+        "matched": false
+      }
+    },
+    {
+      "query": "definition",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5070,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1628,
+        "matched": true
+      }
+    },
+    {
+      "query": "describe",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5395,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 36,
+        "matched": false
+      }
+    },
+    {
+      "query": "describePath",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4498,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 459,
+        "matched": true
+      }
+    },
+    {
+      "query": "directory",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5229,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 354,
+        "matched": true
+      }
+    },
+    {
+      "query": "disposeAll",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2978,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 502,
+        "matched": true
+      }
+    },
+    {
+      "query": "doctor",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3180,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1171,
+        "matched": true
+      }
+    },
+    {
+      "query": "edits",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3403,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 682,
+        "matched": true
+      }
+    },
+    {
+      "query": "exactValue",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4835,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 188,
+        "matched": true
+      }
+    },
+    {
+      "query": "excerpt",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5308,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 645,
+        "matched": true
+      }
+    },
+    {
+      "query": "execute",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4575,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 37,
+        "matched": false
+      }
+    },
+    {
+      "query": "exportScip",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3333,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1396,
+        "matched": true
+      }
+    },
+    {
+      "query": "extract",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4744,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2385,
+        "matched": false
+      }
+    },
+    {
+      "query": "fail",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3415,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 47,
+        "matched": false
+      }
+    },
+    {
+      "query": "fileResolver",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4463,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1534,
+        "matched": true
+      }
+    },
+    {
+      "query": "findRoot",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3984,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 992,
+        "matched": true
+      }
+    },
+    {
+      "query": "fingerprints",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3213,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 332,
+        "matched": true
+      }
+    },
+    {
+      "query": "finishScip",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 4421,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 334,
+        "matched": true
+      }
+    },
+    {
+      "query": "fixedProject",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2741,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1073,
+        "matched": true
+      }
+    },
+    {
+      "query": "focus",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3297,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 805,
+        "matched": true
+      }
+    },
+    {
+      "query": "forbiddenRoot",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3974,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 722,
+        "matched": true
+      }
+    },
+    {
+      "query": "forget",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3132,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1277,
+        "matched": true
+      }
+    },
+    {
+      "query": "formatBatch",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5170,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2118,
+        "matched": true
+      }
+    },
+    {
+      "query": "formatEvidence",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3330,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1781,
+        "matched": true
+      }
+    },
+    {
+      "query": "functionValue",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4835,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 880,
+        "matched": true
+      }
+    },
+    {
+      "query": "generatedRust",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4931,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 779,
+        "matched": true
+      }
+    },
+    {
+      "query": "getParser",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4976,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 544,
+        "matched": true
+      }
+    },
+    {
+      "query": "goBindings",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4668,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1491,
+        "matched": true
+      }
+    },
+    {
+      "query": "goModule",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5404,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 798,
+        "matched": true
+      }
+    },
+    {
+      "query": "goTool",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4307,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 412,
+        "matched": true
+      }
+    },
+    {
+      "query": "grammarURL",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3676,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 271,
+        "matched": true
+      }
+    },
+    {
+      "query": "graphPath",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5223,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 566,
+        "matched": true
+      }
+    },
+    {
+      "query": "group",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4831,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 44,
+        "matched": false
+      }
+    },
+    {
+      "query": "hashJar",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3889,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 702,
+        "matched": true
+      }
+    },
+    {
+      "query": "idAt",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4649,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 690,
+        "matched": true
+      }
+    },
+    {
+      "query": "implementations",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4828,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 542,
+        "matched": true
+      }
+    },
+    {
+      "query": "imported",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5233,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 453,
+        "matched": true
+      }
+    },
+    {
+      "query": "importedTypes",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3919,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 916,
+        "matched": true
+      }
+    },
+    {
+      "query": "inner",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4824,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 465,
+        "matched": true
+      }
+    },
+    {
+      "query": "integer",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5291,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 322,
+        "matched": true
+      }
+    },
+    {
+      "query": "inventory",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 1343,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 676,
+        "matched": true
+      }
+    },
+    {
+      "query": "invocation",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4829,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 257,
+        "matched": true
+      }
+    },
+    {
+      "query": "isWithin",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5194,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 403,
+        "matched": true
+      }
+    },
+    {
+      "query": "isolatedEnv",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 5239,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 333,
+        "matched": true
+      }
+    },
+    {
+      "query": "jars",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5341,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 757,
+        "matched": true
+      }
+    },
+    {
+      "query": "jdk",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5342,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 648,
+        "matched": true
+      }
+    },
+    {
+      "query": "jvmBindings",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3134,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 3025,
+        "matched": true
+      }
+    },
+    {
+      "query": "jvmStatus",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 5434,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 692,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinAdapterHash",
+      "input": 8,
+      "spannerCG": {
+        "tokens": 4777,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 382,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinAdapterSources",
+      "input": 8,
+      "spannerCG": {
+        "tokens": 3211,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 193,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinArchiveSpec",
+      "input": 8,
+      "spannerCG": {
+        "tokens": 3896,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 423,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinBindings",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3899,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 1299,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinBuildTools",
+      "input": 8,
+      "spannerCG": {
+        "tokens": 4467,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 927,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinClasspath",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3894,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1707,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinProfile",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3899,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 868,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinResult",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3883,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 995,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinToolKey",
+      "input": 8,
+      "spannerCG": {
+        "tokens": 4485,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1347,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinVmFlags",
+      "input": 8,
+      "spannerCG": {
+        "tokens": 3900,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 416,
+        "matched": true
+      }
+    },
+    {
+      "query": "lexiconDelta",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 2153,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1008,
+        "matched": true
+      }
+    },
+    {
+      "query": "load",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3277,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1656,
+        "matched": true
+      }
+    },
+    {
+      "query": "loadShards",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3564,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 1835,
+        "matched": true
+      }
+    },
+    {
+      "query": "local",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4850,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 555,
+        "matched": true
+      }
+    },
+    {
+      "query": "localPath",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5437,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 392,
+        "matched": true
+      }
+    },
+    {
+      "query": "lookupProject",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4974,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 425,
+        "matched": true
+      }
+    },
+    {
+      "query": "loopMembers",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3146,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 788,
+        "matched": true
+      }
+    },
+    {
+      "query": "mark",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 2611,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 40,
+        "matched": false
+      }
+    },
+    {
+      "query": "matchingInputs",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4384,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 335,
+        "matched": true
+      }
+    },
+    {
+      "query": "membersOf",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2789,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1002,
+        "matched": true
+      }
+    },
+    {
+      "query": "numbered",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3022,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 433,
+        "matched": true
+      }
+    },
+    {
+      "query": "openDb",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2597,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 738,
+        "matched": true
+      }
+    },
+    {
+      "query": "openGraph",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2676,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2260,
+        "matched": true
+      }
+    },
+    {
+      "query": "packages",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3539,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 1114,
+        "matched": true
+      }
+    },
+    {
+      "query": "pageText",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4633,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 376,
+        "matched": true
+      }
+    },
+    {
+      "query": "parseFeed",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5266,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 318,
+        "matched": true
+      }
+    },
+    {
+      "query": "parseQueue",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4852,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 933,
+        "matched": true
+      }
+    },
+    {
+      "query": "pathLabels",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4536,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 537,
+        "matched": true
+      }
+    },
+    {
+      "query": "pathSites",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5206,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 652,
+        "matched": true
+      }
+    },
+    {
+      "query": "pathText",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3424,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 461,
+        "matched": true
+      }
+    },
+    {
+      "query": "persistAnalysis",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5275,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 547,
+        "matched": true
+      }
+    },
+    {
+      "query": "plainSource",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5064,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 261,
+        "matched": true
+      }
+    },
+    {
+      "query": "position",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3748,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 43,
+        "matched": false
+      }
+    },
+    {
+      "query": "prepareLinks",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5068,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1162,
+        "matched": true
+      }
+    },
+    {
+      "query": "prepareWriter",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4247,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1313,
+        "matched": true
+      }
+    },
+    {
+      "query": "previewLabel",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5345,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 186,
+        "matched": true
+      }
+    },
+    {
+      "query": "projects",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5306,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 700,
+        "matched": true
+      }
+    },
+    {
+      "query": "propagate",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3073,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 461,
+        "matched": true
+      }
+    },
+    {
+      "query": "propertyValue",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4825,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 746,
+        "matched": true
+      }
+    },
+    {
+      "query": "propertyWrites",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4841,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 859,
+        "matched": true
+      }
+    },
+    {
+      "query": "pythonBindings",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4311,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 2386,
+        "matched": false
+      }
+    },
+    {
+      "query": "pythonBudget",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4311,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 214,
+        "matched": true
+      }
+    },
+    {
+      "query": "pythonQueue",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4311,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 555,
+        "matched": true
+      }
+    },
+    {
+      "query": "pythonScope",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5171,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2443,
+        "matched": true
+      }
+    },
+    {
+      "query": "qualifier",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2859,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 791,
+        "matched": true
+      }
+    },
+    {
+      "query": "query",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4266,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 2951,
+        "matched": true
+      }
+    },
+    {
+      "query": "range",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3009,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 279,
+        "matched": true
+      }
+    },
+    {
+      "query": "rank",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5308,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 2193,
+        "matched": true
+      }
+    },
+    {
+      "query": "rawString",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4760,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 217,
+        "matched": true
+      }
+    },
+    {
+      "query": "readBeforeParse",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 4884,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 676,
+        "matched": true
+      }
+    },
+    {
+      "query": "readCurrent",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5026,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1051,
+        "matched": true
+      }
+    },
+    {
+      "query": "readCurrentAsync",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 4745,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 994,
+        "matched": true
+      }
+    },
+    {
+      "query": "readKotlinFrame",
+      "input": 8,
+      "spannerCG": {
+        "tokens": 5354,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 370,
+        "matched": true
+      }
+    },
+    {
+      "query": "readPage",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5532,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 849,
+        "matched": true
+      }
+    },
+    {
+      "query": "ref",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4179,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 44,
+        "matched": false
+      }
+    },
+    {
+      "query": "refreshLexicon",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3160,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 820,
+        "matched": true
+      }
+    },
+    {
+      "query": "relation",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5306,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 33,
+        "matched": false
+      }
+    },
+    {
+      "query": "relativePath",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4400,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 715,
+        "matched": true
+      }
+    },
+    {
+      "query": "release",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3233,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 210,
+        "matched": true
+      }
+    },
+    {
+      "query": "relink",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4487,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2848,
+        "matched": false
+      }
+    },
+    {
+      "query": "render",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4423,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1533,
+        "matched": true
+      }
+    },
+    {
+      "query": "renderBody",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5289,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 3027,
+        "matched": true
+      }
+    },
+    {
+      "query": "reportHtml",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5285,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 370,
+        "matched": true
+      }
+    },
+    {
+      "query": "reserveBuilder",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3769,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 503,
+        "matched": true
+      }
+    },
+    {
+      "query": "returnedMembers",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2953,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 948,
+        "matched": true
+      }
+    },
+    {
+      "query": "reusableLayout",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 2896,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 499,
+        "matched": true
+      }
+    },
+    {
+      "query": "roslynBindings",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 4470,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1716,
+        "matched": true
+      }
+    },
+    {
+      "query": "roslynHome",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 4446,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 645,
+        "matched": true
+      }
+    },
+    {
+      "query": "runGroups",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4899,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 347,
+        "matched": true
+      }
+    },
+    {
+      "query": "runKotlin",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 5354,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2241,
+        "matched": true
+      }
+    },
+    {
+      "query": "rustBindings",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4402,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1709,
+        "matched": true
+      }
+    },
+    {
+      "query": "rustTool",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2934,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 576,
+        "matched": true
+      }
+    },
+    {
+      "query": "safeRead",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5081,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1086,
+        "matched": true
+      }
+    },
+    {
+      "query": "scan",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4722,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2251,
+        "matched": true
+      }
+    },
+    {
+      "query": "scanMembers",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4995,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1044,
+        "matched": true
+      }
+    },
+    {
+      "query": "serve",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3795,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 623,
+        "matched": true
+      }
+    },
+    {
+      "query": "serveInput",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2691,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1096,
+        "matched": true
+      }
+    },
+    {
+      "query": "shape",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 1735,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 310,
+        "matched": true
+      }
+    },
+    {
+      "query": "shard",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3637,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1833,
+        "matched": true
+      }
+    },
+    {
+      "query": "signals",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3156,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 685,
+        "matched": true
+      }
+    },
+    {
+      "query": "snapshot",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4910,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1092,
+        "matched": true
+      }
+    },
+    {
+      "query": "sourceItems",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4240,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 618,
+        "matched": true
+      }
+    },
+    {
+      "query": "stage",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4398,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2103,
+        "matched": true
+      }
+    },
+    {
+      "query": "stageFacts",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4152,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 219,
+        "matched": true
+      }
+    },
+    {
+      "query": "stamp",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5256,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 45,
+        "matched": false
+      }
+    },
+    {
+      "query": "startKotlin",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3885,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2014,
+        "matched": true
+      }
+    },
+    {
+      "query": "stats",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3063,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 787,
+        "matched": true
+      }
+    },
+    {
+      "query": "stem",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 1517,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 416,
+        "matched": true
+      }
+    },
+    {
+      "query": "streamBudget",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5277,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 666,
+        "matched": true
+      }
+    },
+    {
+      "query": "streamFirstBuild",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 4417,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2381,
+        "matched": true
+      }
+    },
+    {
+      "query": "streamPart",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4353,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1980,
+        "matched": true
+      }
+    },
+    {
+      "query": "sub",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3244,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 377,
+        "matched": true
+      }
+    },
+    {
+      "query": "symbolAt",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4705,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 438,
+        "matched": true
+      }
+    },
+    {
+      "query": "synchronize",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3663,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1362,
+        "matched": true
+      }
+    },
+    {
+      "query": "take",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5278,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 256,
+        "matched": true
+      }
+    },
+    {
+      "query": "targetForCall",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 4857,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 1177,
+        "matched": true
+      }
+    },
+    {
+      "query": "tool",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 5365,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 221,
+        "matched": true
+      }
+    },
+    {
+      "query": "toolStamp",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5277,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 624,
+        "matched": true
+      }
+    },
+    {
+      "query": "toolchain",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3217,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1259,
+        "matched": true
+      }
+    },
+    {
+      "query": "transaction",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3700,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 450,
+        "matched": true
+      }
+    },
+    {
+      "query": "trustedFile",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5225,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 521,
+        "matched": true
+      }
+    },
+    {
+      "query": "tsConfiguration",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4981,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 739,
+        "matched": true
+      }
+    },
+    {
+      "query": "uncertainty",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 2560,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 972,
+        "matched": true
+      }
+    },
+    {
+      "query": "useSnapshot",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3319,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1022,
+        "matched": true
+      }
+    },
+    {
+      "query": "validate",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 2766,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 788,
+        "matched": true
+      }
+    },
+    {
+      "query": "verifiedKotlinAdapter",
+      "input": 8,
+      "spannerCG": {
+        "tokens": 4533,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 560,
+        "matched": true
+      }
+    },
+    {
+      "query": "warn",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 3512,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 243,
+        "matched": true
+      }
+    },
+    {
+      "query": "withServer",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4620,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1549,
+        "matched": true
+      }
+    },
+    {
+      "query": "words",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 2817,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 37,
+        "matched": false
+      }
+    },
+    {
+      "query": "workerChannel",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5156,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 441,
+        "matched": true
+      }
+    },
+    {
+      "query": "workerCount",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5217,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 502,
+        "matched": true
+      }
+    },
+    {
+      "query": "writeReport",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5298,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 399,
+        "matched": true
+      }
+    },
+    {
+      "query": "writeTerms",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3744,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 533,
+        "matched": true
+      }
+    }
+  ]
+}

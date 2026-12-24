@@ -1,0 +1,5 @@
+[mcp_servers.local_code_graph]
+command = "node"
+args = ["/absolute/path/to/local-code-graph/bin/lcg.mjs", "mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 600

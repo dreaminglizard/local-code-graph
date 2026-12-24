@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "local_code_graph": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/local-code-graph/bin/lcg.mjs",
+        "mcp"
+      ],
+      "timeoutSeconds": 600
+    }
+  }
+}

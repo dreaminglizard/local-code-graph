@@ -1,0 +1,55 @@
+import path from 'node:path';
+import os from 'node:os';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.LCG_PLAYWRIGHT||'playwright');
+const name=process.argv[2];
+if(!name) throw Error('node scripts/check-report.mjs <report.html> [screenshot-directory]');
+const target=pathToFileURL(path.resolve(name)).href;
+const dir=process.argv[3] || fs.mkdtempSync(path.join(os.tmpdir(),'lcg-preview-'));
+fs.mkdirSync(dir,{recursive:true});
+const browser=await chromium.launch({channel:process.env.LCG_BROWSER||'chrome',headless:true,args:['--disable-background-networking','--disable-default-apps','--disable-extensions','--no-first-run']});
+try {
+  for(const [width,height] of [[1440,960],[390,844],[820,840]]) {
+    const context=await browser.newContext({viewport:{width,height},offline:true,reducedMotion:'reduce'});
+    const page=await context.newPage();
+    const errors=[];
+    page.on('pageerror',err=>errors.push(err.message));
+    page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
+    page.on('request',req=>{if(!req.url().startsWith('file:'))errors.push('Unexpected request: '+req.url());});
+    await page.goto(target);
+    await page.waitForSelector('#current .chosen',{timeout:6000});
+    await page.evaluate(()=>document.fonts.ready);
+    const title=await page.locator('#title').textContent();
+    assert.ok(title);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    if(width>610) assert.ok(await page.locator('#wires path').count()>0);
+    await page.screenshot({path:path.join(dir,'graph-'+width+'.png'),fullPage:false});
+    const search=page.locator('#search');
+    await search.fill('nothingwillmatchthisquery90102');
+    assert.ok(await page.locator('#list .empty').isVisible());
+    await search.fill('synchronize');
+    const hit=page.locator('#list .choice').first();
+    assert.ok(await hit.isVisible());
+    await hit.click();
+    assert.equal(await page.locator('#title').textContent(),'synchronize');
+    await page.locator('#all').click();
+    await page.locator('#strict').check();
+    assert.equal(await page.locator('#map .node[data-kind]:not([data-kind="compiler"])').count(),0);
+    await page.selectOption('#scope','impact');
+    assert.match(await page.locator('#detailHeader').innerText(),/영향/);
+    await page.selectOption('#scope','tests');
+    assert.match(await page.locator('#detailHeader').innerText(),/테스트/);
+    await page.locator('#reset').click();
+    assert.equal(await page.locator('#title').textContent(),title);
+    assert.equal(await page.locator('#strict').isChecked(),false);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    assert.deepEqual(errors,[]);
+    console.log(width+' × '+height+' OK: offline, keyboard/search, select, filter, impact, test list, reset, no page overflow');
+    await context.close();
+  }
+} finally {await browser.close();}
+console.log('Screenshots: '+dir);

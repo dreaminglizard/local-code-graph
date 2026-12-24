@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title description">
+  <title id="title">How checkout reaches the right shipping fee</title>
+  <desc id="description">The TypeScript checker follows submitOrder in checkout.ts through orderTotal in totals.ts to shippingFee in shipping.ts. The call uses the local alias delivery. A different shippingFee in returns.ts is not on this path.</desc>
+  <defs>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#364559"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1221"/><stop offset="1" stop-color="#101f32"/></linearGradient>
+    <style>text{font-family:ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace}.symbol{font-size:27px;fill:#f4f8fe;font-weight:700}.file{font-size:20px;fill:#acc0d7}.meta{font-size:18px;letter-spacing:1.6px;fill:#80eac7;font-weight:700}.line{fill:none;stroke:#62e8bc;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}</style>
+  </defs>
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="20" fill="url(#grid)" opacity=".55"/>
+  <g transform="translate(46 31)" class="line"><path d="M2 6h10c12 0 10 14 22 14h10M12 6h30"/><circle cx="1" cy="6" r="4" fill="#0b1221"/><circle cx="45" cy="6" r="4" fill="#0b1221"/><circle cx="45" cy="20" r="4" fill="#0b1221"/></g>
+  <text class="meta" x="115" y="49">TYPESCRIPT  /  CALL PATH</text>
+  <text x="1158" y="49" class="file" text-anchor="end">npm run demo</text>
+  <path d="M344 136H448M740 136H844" class="line"/>
+  <path d="M437 127l11 9-11 9M833 127l11 9-11 9" class="line"/>
+  <rect x="41" y="79" width="303" height="113" rx="13" fill="#15243a" stroke="#425878" stroke-width="2"/>
+  <rect x="450" y="79" width="290" height="113" rx="13" fill="#15243a" stroke="#425878" stroke-width="2"/>
+  <rect x="846" y="79" width="313" height="113" rx="13" fill="#0d3331" stroke="#62e8bc" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="192" y="126" class="symbol">submitOrder</text><text x="192" y="160" class="file">checkout.ts:3</text>
+    <text x="595" y="126" class="symbol">orderTotal</text><text x="595" y="160" class="file">totals.ts:3</text>
+    <text x="1002" y="126" class="symbol">shippingFee</text><text x="1002" y="160" class="file">shipping.ts:1</text>
+  </g>
+  <path d="M595 193v25q0 11-11 11h-35" stroke="#5d829e" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+  <text x="43" y="253" font-size="21" fill="#95aeca">totals.ts:4</text>
+  <text x="208" y="253" font-size="21" fill="#e4edf8"><tspan fill="#b9a7ff">return</tspan> subtotalCents + <tspan fill="#76e9bc" font-weight="bold">delivery</tspan>(subtotalCents)</text>
+  <text x="1157" y="253" text-anchor="end" class="file" fill="#a3bcd0">alias resolved</text>
+</svg>
