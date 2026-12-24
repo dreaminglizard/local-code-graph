@@ -44,10 +44,10 @@ Tests checkout.test.ts
 
 ### Install the CLI globally
 
-The [v1.4.5 release](https://github.com/dreaminglizard/local-code-graph/releases/tag/v1.4.5) provides a versioned npm tarball. The first install downloads dependencies. Subsequent graph operations run locally.
+Download [local-code-graph-1.4.5.tgz](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/local-code-graph-1.4.5.tgz) and [SHA256SUMS](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/SHA256SUMS) from the [v1.4.5 release](https://github.com/dreaminglizard/local-code-graph/releases/tag/v1.4.5). Check the archive's SHA-256, then run these commands in the download directory. Installing from a local file works with npm configurations that block direct URL installs. The first install downloads runtime dependencies.
 
 ```sh
-npm install -g https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/local-code-graph-1.4.5.tgz --ignore-scripts --no-audit --no-fund
+npm install -g ./local-code-graph-1.4.5.tgz --ignore-scripts --no-audit --no-fund
 lcg doctor
 ```
 

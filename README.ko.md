@@ -49,10 +49,10 @@ npm run benchmark:bodies -- --check
 
 ## 설치와 연결
 
-전역 CLI는 [GitHub 릴리스](https://github.com/dreaminglizard/local-code-graph/releases/tag/v1.4.5)에서 설치할 수 있습니다. 첫 설치에는 npm 의존성을 내려받을 인터넷 연결이 필요합니다.
+[설치 파일](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/local-code-graph-1.4.5.tgz)과 [SHA256SUMS](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/SHA256SUMS)를 내려받으세요. SHA-256을 확인한 뒤 다운로드한 폴더에서 아래 명령을 실행합니다. 이 방식은 npm에서 URL 직접 설치를 차단한 환경에서도 사용할 수 있습니다. 첫 설치에는 npm 의존성을 내려받을 인터넷 연결이 필요합니다.
 
 ```sh
-npm install -g https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/local-code-graph-1.4.5.tgz --ignore-scripts --no-audit --no-fund
+npm install -g ./local-code-graph-1.4.5.tgz --ignore-scripts --no-audit --no-fund
 lcg doctor
 ```
 
