@@ -1,6 +1,6 @@
 import { compact } from './compact.mjs';
 import { render } from './render.mjs';
-import { analysisNote,uncertainty } from './evidence.mjs';
+import { analysisNote,emptyNote,uncertainty } from './evidence.mjs';
 
 export function batchJobs(batch,values={},kind){
   if(!Array.isArray(batch)||!batch.length||batch.length>16)throw Error('Use 1 to 16 batch items.');
@@ -73,6 +73,7 @@ function pathText(r,label){
 }
 export function formatBatch(response,jobs,full=false,max=23800){
   const out=[];
+  if(response.emptyIndex)out.push(emptyNote(response).trimEnd());
   if(!full&&jobs.some(j=>j.cmd==='path'))out.push('Static route = declarations. Calls = 1-based line:column, binding, hash-checked source.');
   else if(jobs.some(j=>j.focus||j.cmd==='path'))out.push('Numbered source is hash-checked. Lines are 1-based. Links are static.');
   const label=full?place:pathLabels(response.results,out);

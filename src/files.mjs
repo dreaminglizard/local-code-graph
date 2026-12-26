@@ -44,7 +44,12 @@ export function cacheHome() {
   return localPath(base);
 }
 export const projectKey = root => digest(folded(root)).slice(0,32);
-export function graphPath(root) { return path.join(cacheHome(),'graphs',projectKey(root)+'.sqlite'); }
+export function graphPath(root,fast=false) {
+  // A long-running pre-1.4.6 client may still publish syntax-only results
+  // to the original file. Neither of the new stores may share that file.
+  return path.join(cacheHome(),'graphs',projectKey(root)+(fast?'.fast':'.checked')+'.sqlite');
+}
+export const legacyGraphPath=root=>path.join(cacheHome(),'graphs',projectKey(root)+'.sqlite');
 export function directory(dir) {
   const abs = localPath(dir);
   fs.mkdirSync(abs,{recursive:true,mode:0o700});

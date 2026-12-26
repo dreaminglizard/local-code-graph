@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { directory, cacheHome, graphPath, projectKey } from './files.mjs';
+import { directory, cacheHome, graphPath, legacyGraphPath, projectKey } from './files.mjs';
 import { words,refreshLexicon } from './lexicon.mjs';
 
 const schema=1;
@@ -57,8 +57,42 @@ export function transaction(db,fn,mode='IMMEDIATE') {
   try {const result=fn();db.exec('COMMIT');return result;}
   catch(e) {if(db.isTransaction) db.exec('ROLLBACK'); throw e;}
 }
-export function openGraph(root) {
-  const db=openDb(graphPath(root));
+// The legacy file can still have a live WAL. SQLite takes one consistent
+// snapshot, including external SCIP observations and the last checked revision.
+// Never rename, overwrite or attach the database used by an older MCP session.
+function seedCheckedGraph(root,target){
+  const source=legacyGraphPath(root);
+  if(fs.existsSync(target)||!fs.existsSync(source))return;
+  const stat=fs.lstatSync(source);
+  if(!stat.isFile()||stat.isSymbolicLink())throw Error('Refusing linked legacy graph.');
+  if(!stat.size)return;
+  const prior=new DatabaseSync(source,{readOnly:true,allowExtension:false});
+  try{
+    prior.exec('PRAGMA trusted_schema=OFF; PRAGMA busy_timeout=12000');
+    const v=prior.prepare('PRAGMA user_version').get().user_version;
+    if(!v)return;
+    if(v!==schema||meta(prior,'project')!==projectKey(root))throw Error('Legacy cache identity or schema mismatch.');
+    const stage=fs.mkdtempSync(path.join(path.dirname(target),'.lcg-migrate-'));
+    const file=path.join(stage,'snapshot.sqlite');
+    try{
+      prior.prepare('VACUUM main INTO ?').run(file);
+      // Exclusive atomic publication: another process may have opened and
+      // updated its copy while this snapshot was being taken.
+      try{fs.linkSync(file,target);}
+      catch(e){if(e.code!=='EEXIST')throw e;}
+    }finally{
+      if(fs.existsSync(file))fs.unlinkSync(file);
+      fs.rmdirSync(stage);
+    }
+  }finally{prior.close();}
+}
+export function openGraph(root,fast=false) {
+  const file=graphPath(root,fast);
+  if(!fast)seedCheckedGraph(root,file);
+  return openGraphFile(root,file);
+}
+function openGraphFile(root,file){
+  const db=openDb(file);
   try {
     const v=db.prepare('PRAGMA user_version').get().user_version;
     if(v!==0 && v!==schema) throw Error('Incompatible local cache. Use lcg forget to rebuild.');
@@ -139,7 +173,8 @@ export function register(root,stats) {
 export function projects() {
   const db=catalog();
   try { return db.prepare('SELECT id,label,root,updated,files,symbols FROM projects ORDER BY updated DESC').all()
-    .filter(r=>fs.existsSync(graphPath(r.root))).map(r=>({...r,id:r.id.slice(0,12),available:fs.existsSync(r.root)})); }
+    .filter(r=>stores(r.root).some(file=>fs.existsSync(file)))
+    .map(r=>({...r,id:r.id.slice(0,12),available:fs.existsSync(r.root)})); }
   finally {db.close();}
 }
 export function lookupProject(spec) {
@@ -148,10 +183,18 @@ export function lookupProject(spec) {
   if(found.length!==1) throw Error('Use lcg repos to choose exactly one project ID.');
   return found[0].root;
 }
+const stores=root=>[legacyGraphPath(root),graphPath(root,true),graphPath(root)];
 export function forget(root) {
-  const file=graphPath(root);
-  if(!fs.existsSync(file)) return {removed:false,root};
-  const db=openGraph(root);
+  const copies=stores(root).filter(file=>fs.existsSync(file));
+  if(!copies.length)return {removed:false,root};
+  for(const file of copies)clearGraph(root,file);
+  const c=catalog();
+  try {c.prepare('DELETE FROM projects WHERE id=?').run(projectKey(root));}
+  finally {c.close();}
+  return {removed:true,root,description:'Index rows and catalog entry cleared. Source files untouched.'};
+}
+function clearGraph(root,file){
+  const db=openGraphFile(root,file);
   try {
     db.exec('PRAGMA secure_delete=ON;');
     transaction(db,()=>{
@@ -160,10 +203,6 @@ export function forget(root) {
     });
     db.exec("INSERT INTO search(search) VALUES('optimize'); VACUUM; PRAGMA wal_checkpoint(TRUNCATE);");
   } finally {db.close();}
-  const c=catalog();
-  try {c.prepare('DELETE FROM projects WHERE id=?').run(projectKey(root));}
-  finally {c.close();}
-  return {removed:true,root,description:'Index rows and catalog entry cleared. Source files untouched.'};
 }
 export function prepareWriter(db) {
   const pending=[];
@@ -244,8 +283,8 @@ export function stats(db) {
     (SELECT COUNT(*) FROM refs WHERE dst IS NULL AND kind='call') unlinkedCalls,
     (SELECT COUNT(*) FROM imports WHERE target IS NOT NULL) imports,
     (SELECT COUNT(*) FROM files WHERE diagnostic<>'') warnings`).get();
-  return {...row,updated:meta(db,'updated'),checker:meta(db,'checker'),providers:JSON.parse(meta(db,'providers')||'[]'),
-    bindingConflicts:Number(meta(db,'bindingConflicts')||0),scip:meta(db,'scip')||'none',
+  return {...row,updated:meta(db,'updated'),checker:meta(db,'checker'),mode:meta(db,'mode'),providers:JSON.parse(meta(db,'providers')||'[]'),
+    bindingConflicts:Number(meta(db,'bindingConflicts')||0),scip:meta(db,'mode')==='fast'?'off':meta(db,'scip')||'none',
     languages:db.prepare('SELECT lang,COUNT(*) AS files FROM files GROUP BY lang ORDER BY files DESC,lang').all(),
     confidence:Object.fromEntries(db.prepare('SELECT confidence,COUNT(*) AS n FROM refs GROUP BY confidence').all().map(r=>[r.confidence,r.n])),
     diagnostics:db.prepare("SELECT path,diagnostic FROM files WHERE diagnostic<>'' ORDER BY path LIMIT 20").all()};

@@ -114,8 +114,14 @@ export function analysisNote(gaps){
   const next=gaps.some(g=>g.state==='limit')?' Narrow root or use full mode within its limits.':'';
   return 'Compiler analysis incomplete · '+reasons.join(', ')+'. Empty links are inconclusive.'+next+' Check graph_status and source.\n';
 }
+export function emptyNote(r){
+  if(!r.emptyIndex)return '';
+  const s=r.sync?.skipped;
+  return 'Empty index'+(s?' · ignored '+s.ignored+', unsupported '+s.unsupported+', oversized '+s.large+', links '+s.links:'')+
+    '. Check project root, ignore rules and supported file types. Inspect only permitted source.\n';
+}
 export function uncertainty(r){
-  let text=analysisNote(r.analysisGaps);
+  let text=emptyNote(r)+analysisNote(r.analysisGaps);
   if(r.omitted){
     const group=r.command==='callers'?'callers':r.command==='callees'?'callees':'relation groups';
     text+='Display limit · '+r.omitted+' '+group+' omitted ('+r.omittedSites+' sites). Increase limit or narrow the query.\n';

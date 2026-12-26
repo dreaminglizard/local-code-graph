@@ -31,6 +31,7 @@ const help=`Local Code Graph ${version}  ·  로컬 코드 탐색
   lcg scip --clear                     외부 색인 연결 해제
   lcg export-scip --out code.scip      로컬 검사기가 확인한 연결 내보내기
   lcg repos | doctor | forget          프로젝트 목록, 설치 진단, 현재 색인 비우기
+  lcg health [--json]                  로컬 MCP 사용 통계 (최근 30일, UTC)
   lcg mcp [--root <절대 경로>]        MCP 표준 입출력 서버. 지정하면 해당 프로젝트로 고정
 
   --root <경로>      프로젝트 루트 지정 (기본은 현재 프로젝트)
@@ -93,6 +94,14 @@ try {
       const {writeReport}=await import('../src/report.mjs');
       const location=writeReport(result,o.out);
       console.log(o.json?JSON.stringify({location,project:result.project}):location);
+    } else if(cmd==='health'){
+      if(o.json)console.log(JSON.stringify(result,null,2));
+      else {
+        console.log('MCP '+result.from+' – '+result.to+' UTC'+(result.enabled?'':' · 기록 중지'));
+        if(!result.totals.length)console.log('기록된 호출 없음');
+        for(const v of result.totals)console.log(v.client,v.tool,'호출',v.calls,'오류',v.errors,
+          '검색 실패',v.misses,'동명',v.ambiguous,'빈 색인',v.empty,'분석기 누락',v.missingCompilers,'60초 이상',v.over60s);
+      }
     } else if(jobs){
       console.log(o.json?JSON.stringify(result,null,2):formatBatch(result,jobs));
       if(result.status==='partial')process.exitCode=1;

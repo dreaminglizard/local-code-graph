@@ -1,18 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="314" viewBox="0 0 1200 314" role="img" aria-labelledby="title desc">
-  <title id="title">Default function exploration, 192 identical queries</title>
-  <desc id="desc">The local SQLite edition of SpannerCG used 816,765 request and response tokens. Local Code Graph used 176,453, a 78.4 percent reduction. A complete function was found 164 and 172 times, respectively.</desc>
-  <rect width="1200" height="314" rx="18" fill="#101b2c"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="334" viewBox="0 0 1200 334" role="img" aria-labelledby="title desc">
+  <title id="title">Tool tokens for 202 function lookups</title>
+  <desc id="desc">SpannerCG used 849,123 tokens and returned 172 complete functions. Local Code Graph used 186,653 tokens and returned 182 complete functions.</desc>
+  <rect width="1200" height="334" rx="18" fill="#101b2c"/>
   <g font-family="Arial,Helvetica,sans-serif" fill="#eff6ff">
-    <text x="42" y="55" font-size="30" font-weight="bold">Tool tokens for 192 function lookups</text>
-    <text x="1158" y="55" text-anchor="end" font-size="28" fill="#71edc1" font-weight="bold">−78.4%</text>
-    <g font-size="23" font-weight="600">
-      <text x="43" y="128">SpannerCG</text><text x="43" y="201">Local Code Graph</text>
-      <text x="1158" y="128" text-anchor="end">816,765</text><text x="1158" y="201" text-anchor="end">176,453</text>
+    <text x="44" y="55" font-size="32" font-weight="bold">Tool tokens for 202 function lookups</text>
+    <text x="1156" y="55" text-anchor="end" font-size="29" fill="#71edc1" font-weight="bold">78.0% fewer tokens</text>
+    <g font-size="19" fill="#b7c7dc">
+      <text x="44" y="110">Default explore tool</text>
+      <text x="986" y="110" text-anchor="end">Tokens</text>
+      <text x="1156" y="110" text-anchor="end">Full bodies</text>
     </g>
-    <g fill="#24354c"><rect x="285" y="101" width="718" height="34" rx="5"/><rect x="285" y="174" width="718" height="34" rx="5"/></g>
-    <rect x="285" y="101" width="718" height="34" rx="5" fill="#a6bcde"/>
-    <rect x="285" y="174" width="155.116" height="34" rx="5" fill="#61e3b6"/>
-    <path d="M43 239H1158" stroke="#374963"/>
-    <text x="43" y="279" font-size="21" fill="#b7c7dc">Local SQLite backends · default explore tools · arguments + responses · o200k_base</text>
+    <g font-size="24" font-weight="600">
+    <text x="44" y="165">SpannerCG</text>
+    <rect x="295" y="140" width="525" height="31" rx="5" fill="#24354c"/>
+    <rect x="295" y="140" width="525.000" height="31" rx="5" fill="#a6bcde"/>
+    <text x="986" y="165" text-anchor="end">849,123</text>
+    <text x="1156" y="165" text-anchor="end">172 / 202</text>
+    <text x="44" y="229">Local Code Graph</text>
+    <rect x="295" y="204" width="525" height="31" rx="5" fill="#24354c"/>
+    <rect x="295" y="204" width="115.405" height="31" rx="5" fill="#61e3b6"/>
+    <text x="986" y="229" text-anchor="end">186,653</text>
+    <text x="1156" y="229" text-anchor="end">182 / 202</text>
+    </g>
+    <path d="M44 266H1156" stroke="#374963"/>
+    <text x="44" y="307" font-size="20" fill="#b7c7dc">Local SQLite · SpannerCG 0.1.19 and LCG 1.4.7 · arguments + responses · o200k_base</text>
   </g>
 </svg>

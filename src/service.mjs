@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { DatabaseSync } from 'node:sqlite';
 import { cacheHome, findRoot, grammarURL, languages, projectKey } from './files.mjs';
-import { openGraph, transaction, projects, lookupProject, forget, meta, locked } from './store.mjs';
+import { openGraph, projects, lookupProject, forget, meta, locked } from './store.mjs';
 import { synchronize } from './indexer.mjs';
 import { Graph } from './graph.mjs';
 import { membersOf,workspaceId } from './workspace.mjs';
@@ -15,7 +15,7 @@ import { goTool } from './providers/go.mjs';
 import { rustTool } from './providers/rust.mjs';
 import { disposeAll } from './resident.mjs';
 
-export const version='1.4.5';
+export const version='1.4.7';
 export const commands=new Set(['index','sync','shard','merge','snapshot','scip','overview','status','node','explore','evidence','read','peek','where','search','context','source','impact','affected','tests','refs','path','callers','callees','repos','doctor','forget','report']);
 function changedFiles(root) {
   // No shell, hooks, external diff, textconv or repository-provided file-system monitor.
@@ -34,7 +34,7 @@ export function doctor() {
   try { db.exec('CREATE VIRTUAL TABLE verify_fts USING fts5(name)');sqlite=db.prepare('SELECT sqlite_version() AS version').get().version; }
   finally {db.close();}
   const missing=languages.filter(lang=>!fs.existsSync(grammarURL(lang)));
-  const runtime=jvmStatus();
+  const runtime=jvmStatus(true);
   const available=id=>{
     try {return fs.existsSync(new URL(import.meta.resolve(id)));}
     catch(e){if(e.code==='ERR_MODULE_NOT_FOUND'||e.code==='ERR_PACKAGE_PATH_NOT_EXPORTED')return false;throw e;}
@@ -44,7 +44,9 @@ export function doctor() {
     roslyn:!!roslynHome(),gotypes:!!goTool(),rust:!!rustTool()};
   for(const id of ['typescript','pyright'])if(!detected[id])missing.push(id);
   return {status:missing.length?'error':'ok',version,node:process.version,os:os.platform(),sqlite,fts5:true,
-    cache:cacheHome(),languages,missing,detected,storage:'local SQLite',transport:'stdio',network:'no API, server socket or telemetry'};
+    cache:cacheHome(),languages,missing,detected,kotlin:runtime,storage:'local SQLite',transport:'stdio',
+    metrics:process.env.LCG_METRICS==='0'?'disabled':'local aggregate counters only, 30 days',
+    network:'no API, server socket or telemetry'};
 }
 export async function execute(command,args=[],opt={}) {
   const start=performance.now();
@@ -57,6 +59,7 @@ export async function execute(command,args=[],opt={}) {
   }
 }
 async function query(command,args,opt) {
+  if(command==='health')return (await import('./health.mjs')).health();
   if(!commands.has(command)&&command!=='batch'&&command!=='export-scip') throw Error('Unknown command: '+command);
   if(command==='repos') return {status:'ok',command,projects:projects()};
   if(command==='doctor') return {command,...doctor()};
@@ -106,12 +109,13 @@ async function query(command,args,opt) {
     args=changedFiles(root);
   }
   if(command==='affected' && args.length>5000) throw Error('Over 5,000 changed paths. Specify a smaller set.');
-  const db=openGraph(identity);
+  // Syntax-only requests never evict or replace compiler analysis.
+  const db=openGraph(identity,opt.mode==='fast');
   try {
-    const sync=await synchronize(db,root,{...opt,members});
-    const data=transaction(db,()=>{
+    const {sync,data}=await synchronize(db,root,{...opt,members},()=>{
       if(exporter)return exporter.exportScip(db,opt.out,version);
       const graph=new Graph(db,root,opt);
+      const scope=db.prepare('SELECT 1 FROM files LIMIT 1').get()?{}:{emptyIndex:true};
       if(command==='report') return graph.report(args.join(' '));
       if(command==='batch'){
         if(!Array.isArray(args)||!args.length||args.length>16)throw Error('Batch needs 1 to 16 queries.');
@@ -128,15 +132,15 @@ async function query(command,args,opt) {
             return {command:cmd,status:'error',hint:String(e.message).slice(0,240)};
           }
         });
-        return {status:results.some(x=>x.status==='error')?'partial':'ok',results,warnings,generation:Number(meta(db,'revision'))};
+        return {status:results.some(x=>x.status==='error')?'partial':'ok',results,warnings,...scope,generation:Number(meta(db,'revision'))};
       }
       const result=graph.run(['merge','scip'].includes(command)?'index':command,args);
       const issues=db.prepare("SELECT count(*) n FROM files WHERE diagnostic<>''").get().n;
       return {
-        ...result,...(issues && !result.diagnostics?{warnings:issues}:{}),
+        ...result,...scope,...(issues && !result.diagnostics?{warnings:issues}:{}),
         generation:Number(meta(db,'revision')),
       };
-    },'DEFERRED');
+    });
     return {command,root,...(members.length?{members}:{}),project:projectKey(identity).slice(0,12),...data,sync,
       timeMs:Math.round((performance.now()-begin)*10)/10};
   } finally { db.close(); }

@@ -48,6 +48,9 @@ function compactBody(r,max) {
       else if(row.status==='ambiguous')out.push(index+'ambiguous '+row.query+' '+row.matches.map(ref).join('; ')+(row.truncated?' …':''));
       else out.push(index+previewLabel(row.matches[0],row.query));
     });
+    r.locations.forEach((row,i)=>list('Possible '+(i+1)+' · ',row.suggestions));
+    if(!r.emptyIndex&&r.locations.every(row=>row.status==='not-found'))
+      out.push('Missing names · use view search or check permitted source.');
   }else if(r.status!=='ok') {
     out.push(r.status+' '+(r.query||''));
     list('',r.choices||r.matches);

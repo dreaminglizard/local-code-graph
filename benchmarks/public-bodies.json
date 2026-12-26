@@ -1,36 +1,36 @@
 {
-  "version": "1.4.5",
+  "version": "1.4.7",
   "reference": "0.1.19",
   "backend": "node-sqlite",
   "encoding": "o200k_base",
-  "sourceSha256": "8c1f3675ef59f77771a2be8f0ad2af7ba38e13500916ef371c4ab2920ed3937f",
+  "sourceSha256": "d6d37f9a96380ae4ca30767914d5227c6ca1726a06b24d733d5e12038c8084e8",
   "summary": {
     "all": {
-      "requests": 192,
-      "input": 1137,
+      "requests": 202,
+      "input": 1200,
       "spannerCG": {
-        "matched": 164,
-        "response": 815628,
-        "total": 816765
+        "matched": 172,
+        "response": 847923,
+        "total": 849123
       },
       "lcg": {
-        "matched": 172,
-        "response": 175316,
-        "total": 176453
+        "matched": 182,
+        "response": 185453,
+        "total": 186653
       }
     },
     "bothMatched": {
-      "requests": 154,
-      "input": 933,
+      "requests": 162,
+      "input": 979,
       "spannerCG": {
-        "matched": 154,
-        "response": 652546,
-        "total": 653479
+        "matched": 162,
+        "response": 674383,
+        "total": 675362
       },
       "lcg": {
-        "matched": 154,
-        "response": 137594,
-        "total": 138527
+        "matched": 162,
+        "response": 142529,
+        "total": 143508
       }
     }
   },
@@ -51,11 +51,11 @@
       "query": "analysisNote",
       "input": 6,
       "spannerCG": {
-        "tokens": 3585,
+        "tokens": 2905,
         "matched": true
       },
       "lcg": {
-        "tokens": 353,
+        "tokens": 357,
         "matched": true
       }
     },
@@ -67,7 +67,7 @@
         "matched": true
       },
       "lcg": {
-        "tokens": 3827,
+        "tokens": 3829,
         "matched": false
       }
     },
@@ -75,7 +75,7 @@
       "query": "artifactPath",
       "input": 6,
       "spannerCG": {
-        "tokens": 4932,
+        "tokens": 3890,
         "matched": true
       },
       "lcg": {
@@ -87,7 +87,7 @@
       "query": "attachEvidence",
       "input": 6,
       "spannerCG": {
-        "tokens": 3690,
+        "tokens": 3026,
         "matched": true
       },
       "lcg": {
@@ -99,7 +99,7 @@
       "query": "attachScip",
       "input": 7,
       "spannerCG": {
-        "tokens": 4258,
+        "tokens": 4374,
         "matched": true
       },
       "lcg": {
@@ -111,11 +111,11 @@
       "query": "batchCalls",
       "input": 6,
       "spannerCG": {
-        "tokens": 5154,
+        "tokens": 5149,
         "matched": true
       },
       "lcg": {
-        "tokens": 1802,
+        "tokens": 750,
         "matched": true
       }
     },
@@ -123,7 +123,7 @@
       "query": "batchJobs",
       "input": 6,
       "spannerCG": {
-        "tokens": 5208,
+        "tokens": 5293,
         "matched": true
       },
       "lcg": {
@@ -132,14 +132,26 @@
       }
     },
     {
+      "query": "boundedRequests",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5307,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 514,
+        "matched": true
+      }
+    },
+    {
       "query": "build",
       "input": 5,
       "spannerCG": {
-        "tokens": 3542,
+        "tokens": 3622,
         "matched": false
       },
       "lcg": {
-        "tokens": 2558,
+        "tokens": 2632,
         "matched": false
       }
     },
@@ -147,11 +159,11 @@
       "query": "cacheHome",
       "input": 6,
       "spannerCG": {
-        "tokens": 4876,
+        "tokens": 5289,
         "matched": true
       },
       "lcg": {
-        "tokens": 710,
+        "tokens": 735,
         "matched": true
       }
     },
@@ -159,7 +171,7 @@
       "query": "cached",
       "input": 5,
       "spannerCG": {
-        "tokens": 5334,
+        "tokens": 4685,
         "matched": true
       },
       "lcg": {
@@ -175,7 +187,7 @@
         "matched": false
       },
       "lcg": {
-        "tokens": 2848,
+        "tokens": 2988,
         "matched": true
       }
     },
@@ -183,11 +195,11 @@
       "query": "catalog",
       "input": 5,
       "spannerCG": {
-        "tokens": 3689,
+        "tokens": 4176,
         "matched": true
       },
       "lcg": {
-        "tokens": 903,
+        "tokens": 908,
         "matched": true
       }
     },
@@ -195,7 +207,7 @@
       "query": "changedFiles",
       "input": 6,
       "spannerCG": {
-        "tokens": 5038,
+        "tokens": 5261,
         "matched": true
       },
       "lcg": {
@@ -207,7 +219,7 @@
       "query": "check",
       "input": 5,
       "spannerCG": {
-        "tokens": 4855,
+        "tokens": 4963,
         "matched": false
       },
       "lcg": {
@@ -235,7 +247,7 @@
         "matched": false
       },
       "lcg": {
-        "tokens": 473,
+        "tokens": 598,
         "matched": true
       }
     },
@@ -243,7 +255,7 @@
       "query": "checkProgram",
       "input": 6,
       "spannerCG": {
-        "tokens": 4856,
+        "tokens": 4834,
         "matched": false
       },
       "lcg": {
@@ -276,10 +288,22 @@
       }
     },
     {
+      "query": "clearGraph",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 2493,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 973,
+        "matched": true
+      }
+    },
+    {
       "query": "clipped",
       "input": 6,
       "spannerCG": {
-        "tokens": 2486,
+        "tokens": 2960,
         "matched": true
       },
       "lcg": {
@@ -303,7 +327,7 @@
       "query": "collectBinding",
       "input": 6,
       "spannerCG": {
-        "tokens": 4238,
+        "tokens": 4599,
         "matched": true
       },
       "lcg": {
@@ -315,7 +339,7 @@
       "query": "collectImports",
       "input": 6,
       "spannerCG": {
-        "tokens": 4772,
+        "tokens": 4243,
         "matched": true
       },
       "lcg": {
@@ -339,11 +363,11 @@
       "query": "compact",
       "input": 5,
       "spannerCG": {
-        "tokens": 3453,
+        "tokens": 3519,
         "matched": true
       },
       "lcg": {
-        "tokens": 1427,
+        "tokens": 1455,
         "matched": true
       }
     },
@@ -351,11 +375,11 @@
       "query": "compactBody",
       "input": 6,
       "spannerCG": {
-        "tokens": 5142,
+        "tokens": 5162,
         "matched": true
       },
       "lcg": {
-        "tokens": 2135,
+        "tokens": 2199,
         "matched": true
       }
     },
@@ -363,7 +387,7 @@
       "query": "compilerPipe",
       "input": 6,
       "spannerCG": {
-        "tokens": 5167,
+        "tokens": 5115,
         "matched": true
       },
       "lcg": {
@@ -387,11 +411,11 @@
       "query": "connection",
       "input": 5,
       "spannerCG": {
-        "tokens": 3958,
+        "tokens": 4545,
         "matched": true
       },
       "lcg": {
-        "tokens": 1630,
+        "tokens": 2383,
         "matched": true
       }
     },
@@ -399,7 +423,7 @@
       "query": "context",
       "input": 5,
       "spannerCG": {
-        "tokens": 5196,
+        "tokens": 5233,
         "matched": false
       },
       "lcg": {
@@ -408,10 +432,22 @@
       }
     },
     {
+      "query": "countCall",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 4990,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1219,
+        "matched": true
+      }
+    },
+    {
       "query": "decode",
       "input": 5,
       "spannerCG": {
-        "tokens": 3711,
+        "tokens": 3787,
         "matched": true
       },
       "lcg": {
@@ -423,7 +459,7 @@
       "query": "definition",
       "input": 5,
       "spannerCG": {
-        "tokens": 5070,
+        "tokens": 5081,
         "matched": true
       },
       "lcg": {
@@ -435,7 +471,7 @@
       "query": "describe",
       "input": 5,
       "spannerCG": {
-        "tokens": 5395,
+        "tokens": 3791,
         "matched": true
       },
       "lcg": {
@@ -447,7 +483,7 @@
       "query": "describePath",
       "input": 6,
       "spannerCG": {
-        "tokens": 4498,
+        "tokens": 4606,
         "matched": true
       },
       "lcg": {
@@ -459,11 +495,11 @@
       "query": "directory",
       "input": 5,
       "spannerCG": {
-        "tokens": 5229,
+        "tokens": 2805,
         "matched": true
       },
       "lcg": {
-        "tokens": 354,
+        "tokens": 429,
         "matched": true
       }
     },
@@ -471,7 +507,7 @@
       "query": "disposeAll",
       "input": 6,
       "spannerCG": {
-        "tokens": 2978,
+        "tokens": 3290,
         "matched": true
       },
       "lcg": {
@@ -483,11 +519,11 @@
       "query": "doctor",
       "input": 5,
       "spannerCG": {
-        "tokens": 3180,
+        "tokens": 3110,
         "matched": true
       },
       "lcg": {
-        "tokens": 1171,
+        "tokens": 1366,
         "matched": true
       }
     },
@@ -495,11 +531,23 @@
       "query": "edits",
       "input": 6,
       "spannerCG": {
-        "tokens": 3403,
+        "tokens": 3384,
         "matched": true
       },
       "lcg": {
         "tokens": 682,
+        "matched": true
+      }
+    },
+    {
+      "query": "emptyNote",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 3915,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 287,
         "matched": true
       }
     },
@@ -531,7 +579,7 @@
       "query": "execute",
       "input": 5,
       "spannerCG": {
-        "tokens": 4575,
+        "tokens": 4322,
         "matched": false
       },
       "lcg": {
@@ -543,11 +591,11 @@
       "query": "exportScip",
       "input": 7,
       "spannerCG": {
-        "tokens": 3333,
+        "tokens": 4943,
         "matched": true
       },
       "lcg": {
-        "tokens": 1396,
+        "tokens": 1406,
         "matched": true
       }
     },
@@ -567,8 +615,8 @@
       "query": "fail",
       "input": 5,
       "spannerCG": {
-        "tokens": 3415,
-        "matched": true
+        "tokens": 5305,
+        "matched": false
       },
       "lcg": {
         "tokens": 47,
@@ -579,7 +627,7 @@
       "query": "fileResolver",
       "input": 6,
       "spannerCG": {
-        "tokens": 4463,
+        "tokens": 4667,
         "matched": true
       },
       "lcg": {
@@ -591,7 +639,7 @@
       "query": "findRoot",
       "input": 6,
       "spannerCG": {
-        "tokens": 3984,
+        "tokens": 4068,
         "matched": true
       },
       "lcg": {
@@ -615,11 +663,11 @@
       "query": "finishScip",
       "input": 7,
       "spannerCG": {
-        "tokens": 4421,
+        "tokens": 4798,
         "matched": true
       },
       "lcg": {
-        "tokens": 334,
+        "tokens": 352,
         "matched": true
       }
     },
@@ -627,11 +675,11 @@
       "query": "fixedProject",
       "input": 6,
       "spannerCG": {
-        "tokens": 2741,
+        "tokens": 3328,
         "matched": true
       },
       "lcg": {
-        "tokens": 1073,
+        "tokens": 1079,
         "matched": true
       }
     },
@@ -639,7 +687,7 @@
       "query": "focus",
       "input": 5,
       "spannerCG": {
-        "tokens": 3297,
+        "tokens": 3317,
         "matched": true
       },
       "lcg": {
@@ -651,7 +699,7 @@
       "query": "forbiddenRoot",
       "input": 7,
       "spannerCG": {
-        "tokens": 3974,
+        "tokens": 4058,
         "matched": true
       },
       "lcg": {
@@ -663,11 +711,11 @@
       "query": "forget",
       "input": 5,
       "spannerCG": {
-        "tokens": 3132,
+        "tokens": 3619,
         "matched": true
       },
       "lcg": {
-        "tokens": 1277,
+        "tokens": 860,
         "matched": true
       }
     },
@@ -675,11 +723,11 @@
       "query": "formatBatch",
       "input": 6,
       "spannerCG": {
-        "tokens": 5170,
+        "tokens": 5265,
         "matched": true
       },
       "lcg": {
-        "tokens": 2118,
+        "tokens": 2162,
         "matched": true
       }
     },
@@ -687,7 +735,7 @@
       "query": "formatEvidence",
       "input": 6,
       "spannerCG": {
-        "tokens": 3330,
+        "tokens": 3442,
         "matched": true
       },
       "lcg": {
@@ -723,7 +771,7 @@
       "query": "getParser",
       "input": 6,
       "spannerCG": {
-        "tokens": 4976,
+        "tokens": 4975,
         "matched": true
       },
       "lcg": {
@@ -747,7 +795,7 @@
       "query": "goModule",
       "input": 6,
       "spannerCG": {
-        "tokens": 5404,
+        "tokens": 3308,
         "matched": true
       },
       "lcg": {
@@ -759,7 +807,7 @@
       "query": "goTool",
       "input": 6,
       "spannerCG": {
-        "tokens": 4307,
+        "tokens": 2838,
         "matched": true
       },
       "lcg": {
@@ -771,11 +819,11 @@
       "query": "grammarURL",
       "input": 6,
       "spannerCG": {
-        "tokens": 3676,
+        "tokens": 3328,
         "matched": true
       },
       "lcg": {
-        "tokens": 271,
+        "tokens": 272,
         "matched": true
       }
     },
@@ -783,11 +831,11 @@
       "query": "graphPath",
       "input": 6,
       "spannerCG": {
-        "tokens": 5223,
+        "tokens": 5392,
         "matched": true
       },
       "lcg": {
-        "tokens": 566,
+        "tokens": 530,
         "matched": true
       }
     },
@@ -795,7 +843,7 @@
       "query": "group",
       "input": 5,
       "spannerCG": {
-        "tokens": 4831,
+        "tokens": 4865,
         "matched": false
       },
       "lcg": {
@@ -807,11 +855,23 @@
       "query": "hashJar",
       "input": 6,
       "spannerCG": {
-        "tokens": 3889,
+        "tokens": 4750,
+        "matched": false
+      },
+      "lcg": {
+        "tokens": 726,
+        "matched": true
+      }
+    },
+    {
+      "query": "health",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 2197,
         "matched": true
       },
       "lcg": {
-        "tokens": 702,
+        "tokens": 733,
         "matched": true
       }
     },
@@ -915,7 +975,7 @@
       "query": "isWithin",
       "input": 6,
       "spannerCG": {
-        "tokens": 5194,
+        "tokens": 5152,
         "matched": true
       },
       "lcg": {
@@ -927,7 +987,7 @@
       "query": "isolatedEnv",
       "input": 7,
       "spannerCG": {
-        "tokens": 5239,
+        "tokens": 5319,
         "matched": true
       },
       "lcg": {
@@ -939,11 +999,11 @@
       "query": "jars",
       "input": 6,
       "spannerCG": {
-        "tokens": 5341,
+        "tokens": 5327,
         "matched": true
       },
       "lcg": {
-        "tokens": 757,
+        "tokens": 912,
         "matched": true
       }
     },
@@ -951,11 +1011,11 @@
       "query": "jdk",
       "input": 5,
       "spannerCG": {
-        "tokens": 5342,
+        "tokens": 5327,
         "matched": true
       },
       "lcg": {
-        "tokens": 648,
+        "tokens": 628,
         "matched": true
       }
     },
@@ -963,11 +1023,11 @@
       "query": "jvmBindings",
       "input": 7,
       "spannerCG": {
-        "tokens": 3134,
+        "tokens": 3073,
         "matched": true
       },
       "lcg": {
-        "tokens": 3025,
+        "tokens": 3157,
         "matched": true
       }
     },
@@ -975,11 +1035,11 @@
       "query": "jvmStatus",
       "input": 7,
       "spannerCG": {
-        "tokens": 5434,
-        "matched": true
+        "tokens": 3105,
+        "matched": false
       },
       "lcg": {
-        "tokens": 692,
+        "tokens": 1017,
         "matched": true
       }
     },
@@ -987,7 +1047,7 @@
       "query": "kotlinAdapterHash",
       "input": 8,
       "spannerCG": {
-        "tokens": 4777,
+        "tokens": 3710,
         "matched": true
       },
       "lcg": {
@@ -999,7 +1059,7 @@
       "query": "kotlinAdapterSources",
       "input": 8,
       "spannerCG": {
-        "tokens": 3211,
+        "tokens": 3690,
         "matched": true
       },
       "lcg": {
@@ -1011,7 +1071,7 @@
       "query": "kotlinArchiveSpec",
       "input": 8,
       "spannerCG": {
-        "tokens": 3896,
+        "tokens": 4261,
         "matched": true
       },
       "lcg": {
@@ -1023,11 +1083,11 @@
       "query": "kotlinBindings",
       "input": 7,
       "spannerCG": {
-        "tokens": 3899,
+        "tokens": 4264,
         "matched": false
       },
       "lcg": {
-        "tokens": 1299,
+        "tokens": 1354,
         "matched": true
       }
     },
@@ -1035,11 +1095,11 @@
       "query": "kotlinBuildTools",
       "input": 8,
       "spannerCG": {
-        "tokens": 4467,
-        "matched": true
+        "tokens": 5230,
+        "matched": false
       },
       "lcg": {
-        "tokens": 927,
+        "tokens": 1274,
         "matched": true
       }
     },
@@ -1047,11 +1107,23 @@
       "query": "kotlinClasspath",
       "input": 7,
       "spannerCG": {
-        "tokens": 3894,
+        "tokens": 4259,
         "matched": true
       },
       "lcg": {
-        "tokens": 1707,
+        "tokens": 1812,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinInputs",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 4259,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 130,
         "matched": true
       }
     },
@@ -1059,7 +1131,7 @@
       "query": "kotlinProfile",
       "input": 7,
       "spannerCG": {
-        "tokens": 3899,
+        "tokens": 4259,
         "matched": true
       },
       "lcg": {
@@ -1071,7 +1143,7 @@
       "query": "kotlinResult",
       "input": 7,
       "spannerCG": {
-        "tokens": 3883,
+        "tokens": 4248,
         "matched": true
       },
       "lcg": {
@@ -1080,14 +1152,26 @@
       }
     },
     {
-      "query": "kotlinToolKey",
-      "input": 8,
+      "query": "kotlinStore",
+      "input": 7,
       "spannerCG": {
-        "tokens": 4485,
+        "tokens": 4248,
         "matched": true
       },
       "lcg": {
-        "tokens": 1347,
+        "tokens": 264,
+        "matched": true
+      }
+    },
+    {
+      "query": "kotlinToolKey",
+      "input": 8,
+      "spannerCG": {
+        "tokens": 5159,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1436,
         "matched": true
       }
     },
@@ -1095,7 +1179,7 @@
       "query": "kotlinVmFlags",
       "input": 8,
       "spannerCG": {
-        "tokens": 3900,
+        "tokens": 4261,
         "matched": true
       },
       "lcg": {
@@ -1107,7 +1191,7 @@
       "query": "lexiconDelta",
       "input": 7,
       "spannerCG": {
-        "tokens": 2153,
+        "tokens": 1518,
         "matched": true
       },
       "lcg": {
@@ -1143,7 +1227,7 @@
       "query": "local",
       "input": 5,
       "spannerCG": {
-        "tokens": 4850,
+        "tokens": 4849,
         "matched": false
       },
       "lcg": {
@@ -1155,7 +1239,7 @@
       "query": "localPath",
       "input": 6,
       "spannerCG": {
-        "tokens": 5437,
+        "tokens": 4329,
         "matched": true
       },
       "lcg": {
@@ -1167,11 +1251,11 @@
       "query": "lookupProject",
       "input": 6,
       "spannerCG": {
-        "tokens": 4974,
+        "tokens": 4942,
         "matched": true
       },
       "lcg": {
-        "tokens": 425,
+        "tokens": 432,
         "matched": true
       }
     },
@@ -1179,7 +1263,7 @@
       "query": "loopMembers",
       "input": 6,
       "spannerCG": {
-        "tokens": 3146,
+        "tokens": 3237,
         "matched": true
       },
       "lcg": {
@@ -1203,7 +1287,7 @@
       "query": "matchingInputs",
       "input": 6,
       "spannerCG": {
-        "tokens": 4384,
+        "tokens": 4461,
         "matched": true
       },
       "lcg": {
@@ -1215,7 +1299,7 @@
       "query": "membersOf",
       "input": 6,
       "spannerCG": {
-        "tokens": 2789,
+        "tokens": 2712,
         "matched": true
       },
       "lcg": {
@@ -1227,7 +1311,7 @@
       "query": "numbered",
       "input": 6,
       "spannerCG": {
-        "tokens": 3022,
+        "tokens": 3033,
         "matched": false
       },
       "lcg": {
@@ -1239,7 +1323,7 @@
       "query": "openDb",
       "input": 6,
       "spannerCG": {
-        "tokens": 2597,
+        "tokens": 3093,
         "matched": true
       },
       "lcg": {
@@ -1251,11 +1335,23 @@
       "query": "openGraph",
       "input": 6,
       "spannerCG": {
-        "tokens": 2676,
+        "tokens": 3146,
         "matched": true
       },
       "lcg": {
-        "tokens": 2260,
+        "tokens": 1271,
+        "matched": true
+      }
+    },
+    {
+      "query": "openGraphFile",
+      "input": 7,
+      "spannerCG": {
+        "tokens": 3147,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 2220,
         "matched": true
       }
     },
@@ -1263,7 +1359,7 @@
       "query": "packages",
       "input": 5,
       "spannerCG": {
-        "tokens": 3539,
+        "tokens": 3615,
         "matched": false
       },
       "lcg": {
@@ -1287,7 +1383,7 @@
       "query": "parseFeed",
       "input": 6,
       "spannerCG": {
-        "tokens": 5266,
+        "tokens": 5313,
         "matched": true
       },
       "lcg": {
@@ -1311,7 +1407,7 @@
       "query": "pathLabels",
       "input": 6,
       "spannerCG": {
-        "tokens": 4536,
+        "tokens": 4552,
         "matched": true
       },
       "lcg": {
@@ -1323,7 +1419,7 @@
       "query": "pathSites",
       "input": 6,
       "spannerCG": {
-        "tokens": 5206,
+        "tokens": 5295,
         "matched": true
       },
       "lcg": {
@@ -1335,7 +1431,7 @@
       "query": "pathText",
       "input": 6,
       "spannerCG": {
-        "tokens": 3424,
+        "tokens": 3440,
         "matched": true
       },
       "lcg": {
@@ -1347,11 +1443,11 @@
       "query": "persistAnalysis",
       "input": 6,
       "spannerCG": {
-        "tokens": 5275,
+        "tokens": 4791,
         "matched": true
       },
       "lcg": {
-        "tokens": 547,
+        "tokens": 560,
         "matched": true
       }
     },
@@ -1359,7 +1455,7 @@
       "query": "plainSource",
       "input": 6,
       "spannerCG": {
-        "tokens": 5064,
+        "tokens": 4762,
         "matched": true
       },
       "lcg": {
@@ -1383,7 +1479,7 @@
       "query": "prepareLinks",
       "input": 6,
       "spannerCG": {
-        "tokens": 5068,
+        "tokens": 5069,
         "matched": true
       },
       "lcg": {
@@ -1395,7 +1491,7 @@
       "query": "prepareWriter",
       "input": 6,
       "spannerCG": {
-        "tokens": 4247,
+        "tokens": 4292,
         "matched": true
       },
       "lcg": {
@@ -1407,7 +1503,7 @@
       "query": "previewLabel",
       "input": 6,
       "spannerCG": {
-        "tokens": 5345,
+        "tokens": 5354,
         "matched": true
       },
       "lcg": {
@@ -1416,14 +1512,26 @@
       }
     },
     {
+      "query": "programCalls",
+      "input": 6,
+      "spannerCG": {
+        "tokens": 5181,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 1635,
+        "matched": true
+      }
+    },
+    {
       "query": "projects",
       "input": 5,
       "spannerCG": {
-        "tokens": 5306,
+        "tokens": 5365,
         "matched": false
       },
       "lcg": {
-        "tokens": 700,
+        "tokens": 705,
         "matched": true
       }
     },
@@ -1467,11 +1575,11 @@
       "query": "pythonBindings",
       "input": 6,
       "spannerCG": {
-        "tokens": 4311,
-        "matched": false
+        "tokens": 4821,
+        "matched": true
       },
       "lcg": {
-        "tokens": 2386,
+        "tokens": 2415,
         "matched": false
       }
     },
@@ -1479,11 +1587,11 @@
       "query": "pythonBudget",
       "input": 6,
       "spannerCG": {
-        "tokens": 4311,
+        "tokens": 4673,
         "matched": true
       },
       "lcg": {
-        "tokens": 214,
+        "tokens": 237,
         "matched": true
       }
     },
@@ -1491,7 +1599,7 @@
       "query": "pythonQueue",
       "input": 6,
       "spannerCG": {
-        "tokens": 4311,
+        "tokens": 4855,
         "matched": false
       },
       "lcg": {
@@ -1503,7 +1611,7 @@
       "query": "pythonScope",
       "input": 6,
       "spannerCG": {
-        "tokens": 5171,
+        "tokens": 3125,
         "matched": true
       },
       "lcg": {
@@ -1531,7 +1639,7 @@
         "matched": false
       },
       "lcg": {
-        "tokens": 2951,
+        "tokens": 3043,
         "matched": true
       }
     },
@@ -1575,7 +1683,7 @@
       "query": "readBeforeParse",
       "input": 7,
       "spannerCG": {
-        "tokens": 4884,
+        "tokens": 4482,
         "matched": true
       },
       "lcg": {
@@ -1587,7 +1695,7 @@
       "query": "readCurrent",
       "input": 6,
       "spannerCG": {
-        "tokens": 5026,
+        "tokens": 4997,
         "matched": true
       },
       "lcg": {
@@ -1599,7 +1707,7 @@
       "query": "readCurrentAsync",
       "input": 7,
       "spannerCG": {
-        "tokens": 4745,
+        "tokens": 4692,
         "matched": true
       },
       "lcg": {
@@ -1611,7 +1719,7 @@
       "query": "readKotlinFrame",
       "input": 8,
       "spannerCG": {
-        "tokens": 5354,
+        "tokens": 4185,
         "matched": true
       },
       "lcg": {
@@ -1623,7 +1731,7 @@
       "query": "readPage",
       "input": 6,
       "spannerCG": {
-        "tokens": 5532,
+        "tokens": 5506,
         "matched": true
       },
       "lcg": {
@@ -1635,7 +1743,7 @@
       "query": "ref",
       "input": 5,
       "spannerCG": {
-        "tokens": 4179,
+        "tokens": 4186,
         "matched": false
       },
       "lcg": {
@@ -1647,11 +1755,11 @@
       "query": "refreshLexicon",
       "input": 7,
       "spannerCG": {
-        "tokens": 3160,
+        "tokens": 3367,
         "matched": true
       },
       "lcg": {
-        "tokens": 820,
+        "tokens": 822,
         "matched": true
       }
     },
@@ -1671,7 +1779,7 @@
       "query": "relativePath",
       "input": 6,
       "spannerCG": {
-        "tokens": 4400,
+        "tokens": 4591,
         "matched": true
       },
       "lcg": {
@@ -1683,7 +1791,7 @@
       "query": "release",
       "input": 5,
       "spannerCG": {
-        "tokens": 3233,
+        "tokens": 3229,
         "matched": true
       },
       "lcg": {
@@ -1695,7 +1803,7 @@
       "query": "relink",
       "input": 6,
       "spannerCG": {
-        "tokens": 4487,
+        "tokens": 4488,
         "matched": true
       },
       "lcg": {
@@ -1707,11 +1815,11 @@
       "query": "render",
       "input": 5,
       "spannerCG": {
-        "tokens": 4423,
+        "tokens": 4010,
         "matched": true
       },
       "lcg": {
-        "tokens": 1533,
+        "tokens": 1554,
         "matched": true
       }
     },
@@ -1743,7 +1851,7 @@
       "query": "reserveBuilder",
       "input": 6,
       "spannerCG": {
-        "tokens": 3769,
+        "tokens": 4256,
         "matched": true
       },
       "lcg": {
@@ -1767,7 +1875,7 @@
       "query": "reusableLayout",
       "input": 7,
       "spannerCG": {
-        "tokens": 2896,
+        "tokens": 2438,
         "matched": true
       },
       "lcg": {
@@ -1791,7 +1899,7 @@
       "query": "roslynHome",
       "input": 7,
       "spannerCG": {
-        "tokens": 4446,
+        "tokens": 4451,
         "matched": true
       },
       "lcg": {
@@ -1803,8 +1911,8 @@
       "query": "runGroups",
       "input": 6,
       "spannerCG": {
-        "tokens": 4899,
-        "matched": false
+        "tokens": 3146,
+        "matched": true
       },
       "lcg": {
         "tokens": 347,
@@ -1815,8 +1923,8 @@
       "query": "runKotlin",
       "input": 7,
       "spannerCG": {
-        "tokens": 5354,
-        "matched": true
+        "tokens": 5216,
+        "matched": false
       },
       "lcg": {
         "tokens": 2241,
@@ -1839,7 +1947,7 @@
       "query": "rustTool",
       "input": 6,
       "spannerCG": {
-        "tokens": 2934,
+        "tokens": 3010,
         "matched": true
       },
       "lcg": {
@@ -1851,7 +1959,7 @@
       "query": "safeRead",
       "input": 6,
       "spannerCG": {
-        "tokens": 5081,
+        "tokens": 2842,
         "matched": true
       },
       "lcg": {
@@ -1863,7 +1971,7 @@
       "query": "scan",
       "input": 5,
       "spannerCG": {
-        "tokens": 4722,
+        "tokens": 4798,
         "matched": true
       },
       "lcg": {
@@ -1875,7 +1983,7 @@
       "query": "scanMembers",
       "input": 6,
       "spannerCG": {
-        "tokens": 4995,
+        "tokens": 5070,
         "matched": true
       },
       "lcg": {
@@ -1884,14 +1992,26 @@
       }
     },
     {
-      "query": "serve",
-      "input": 5,
+      "query": "seedCheckedGraph",
+      "input": 7,
       "spannerCG": {
-        "tokens": 3795,
+        "tokens": 4513,
         "matched": true
       },
       "lcg": {
-        "tokens": 623,
+        "tokens": 791,
+        "matched": true
+      }
+    },
+    {
+      "query": "serve",
+      "input": 5,
+      "spannerCG": {
+        "tokens": 4382,
+        "matched": true
+      },
+      "lcg": {
+        "tokens": 642,
         "matched": true
       }
     },
@@ -1899,11 +2019,11 @@
       "query": "serveInput",
       "input": 6,
       "spannerCG": {
-        "tokens": 2691,
+        "tokens": 3278,
         "matched": true
       },
       "lcg": {
-        "tokens": 1096,
+        "tokens": 1527,
         "matched": true
       }
     },
@@ -1923,7 +2043,7 @@
       "query": "shard",
       "input": 6,
       "spannerCG": {
-        "tokens": 3637,
+        "tokens": 3721,
         "matched": true
       },
       "lcg": {
@@ -1935,7 +2055,7 @@
       "query": "signals",
       "input": 5,
       "spannerCG": {
-        "tokens": 3156,
+        "tokens": 3510,
         "matched": true
       },
       "lcg": {
@@ -1947,7 +2067,7 @@
       "query": "snapshot",
       "input": 5,
       "spannerCG": {
-        "tokens": 4910,
+        "tokens": 4989,
         "matched": true
       },
       "lcg": {
@@ -1959,7 +2079,7 @@
       "query": "sourceItems",
       "input": 6,
       "spannerCG": {
-        "tokens": 4240,
+        "tokens": 4912,
         "matched": true
       },
       "lcg": {
@@ -1971,11 +2091,11 @@
       "query": "stage",
       "input": 5,
       "spannerCG": {
-        "tokens": 4398,
+        "tokens": 5024,
         "matched": true
       },
       "lcg": {
-        "tokens": 2103,
+        "tokens": 2114,
         "matched": true
       }
     },
@@ -1983,7 +2103,7 @@
       "query": "stageFacts",
       "input": 6,
       "spannerCG": {
-        "tokens": 4152,
+        "tokens": 4778,
         "matched": true
       },
       "lcg": {
@@ -1995,7 +2115,7 @@
       "query": "stamp",
       "input": 5,
       "spannerCG": {
-        "tokens": 5256,
+        "tokens": 5264,
         "matched": true
       },
       "lcg": {
@@ -2007,11 +2127,11 @@
       "query": "startKotlin",
       "input": 7,
       "spannerCG": {
-        "tokens": 3885,
+        "tokens": 4251,
         "matched": true
       },
       "lcg": {
-        "tokens": 2014,
+        "tokens": 2072,
         "matched": true
       }
     },
@@ -2023,7 +2143,7 @@
         "matched": false
       },
       "lcg": {
-        "tokens": 787,
+        "tokens": 812,
         "matched": true
       }
     },
@@ -2043,11 +2163,11 @@
       "query": "streamBudget",
       "input": 6,
       "spannerCG": {
-        "tokens": 5277,
+        "tokens": 5339,
         "matched": true
       },
       "lcg": {
-        "tokens": 666,
+        "tokens": 767,
         "matched": true
       }
     },
@@ -2055,11 +2175,11 @@
       "query": "streamFirstBuild",
       "input": 7,
       "spannerCG": {
-        "tokens": 4417,
+        "tokens": 4630,
         "matched": true
       },
       "lcg": {
-        "tokens": 2381,
+        "tokens": 2502,
         "matched": true
       }
     },
@@ -2067,11 +2187,11 @@
       "query": "streamPart",
       "input": 6,
       "spannerCG": {
-        "tokens": 4353,
+        "tokens": 5295,
         "matched": true
       },
       "lcg": {
-        "tokens": 1980,
+        "tokens": 1766,
         "matched": true
       }
     },
@@ -2079,11 +2199,11 @@
       "query": "sub",
       "input": 5,
       "spannerCG": {
-        "tokens": 3244,
+        "tokens": 3634,
         "matched": true
       },
       "lcg": {
-        "tokens": 377,
+        "tokens": 365,
         "matched": true
       }
     },
@@ -2103,11 +2223,11 @@
       "query": "synchronize",
       "input": 6,
       "spannerCG": {
-        "tokens": 3663,
+        "tokens": 3903,
         "matched": true
       },
       "lcg": {
-        "tokens": 1362,
+        "tokens": 1577,
         "matched": true
       }
     },
@@ -2115,8 +2235,8 @@
       "query": "take",
       "input": 5,
       "spannerCG": {
-        "tokens": 5278,
-        "matched": false
+        "tokens": 4135,
+        "matched": true
       },
       "lcg": {
         "tokens": 256,
@@ -2139,7 +2259,7 @@
       "query": "tool",
       "input": 5,
       "spannerCG": {
-        "tokens": 5365,
+        "tokens": 4681,
         "matched": true
       },
       "lcg": {
@@ -2151,7 +2271,7 @@
       "query": "toolStamp",
       "input": 6,
       "spannerCG": {
-        "tokens": 5277,
+        "tokens": 5418,
         "matched": true
       },
       "lcg": {
@@ -2167,7 +2287,7 @@
         "matched": true
       },
       "lcg": {
-        "tokens": 1259,
+        "tokens": 1260,
         "matched": true
       }
     },
@@ -2175,11 +2295,11 @@
       "query": "transaction",
       "input": 5,
       "spannerCG": {
-        "tokens": 3700,
+        "tokens": 4182,
         "matched": true
       },
       "lcg": {
-        "tokens": 450,
+        "tokens": 466,
         "matched": true
       }
     },
@@ -2187,7 +2307,7 @@
       "query": "trustedFile",
       "input": 6,
       "spannerCG": {
-        "tokens": 5225,
+        "tokens": 3755,
         "matched": true
       },
       "lcg": {
@@ -2199,7 +2319,7 @@
       "query": "tsConfiguration",
       "input": 6,
       "spannerCG": {
-        "tokens": 4981,
+        "tokens": 3243,
         "matched": true
       },
       "lcg": {
@@ -2211,11 +2331,11 @@
       "query": "uncertainty",
       "input": 7,
       "spannerCG": {
-        "tokens": 2560,
+        "tokens": 2725,
         "matched": true
       },
       "lcg": {
-        "tokens": 972,
+        "tokens": 1100,
         "matched": true
       }
     },
@@ -2223,7 +2343,7 @@
       "query": "useSnapshot",
       "input": 6,
       "spannerCG": {
-        "tokens": 3319,
+        "tokens": 3404,
         "matched": true
       },
       "lcg": {
@@ -2247,7 +2367,7 @@
       "query": "verifiedKotlinAdapter",
       "input": 8,
       "spannerCG": {
-        "tokens": 4533,
+        "tokens": 4685,
         "matched": true
       },
       "lcg": {
@@ -2259,7 +2379,7 @@
       "query": "warn",
       "input": 5,
       "spannerCG": {
-        "tokens": 3512,
+        "tokens": 3267,
         "matched": true
       },
       "lcg": {
@@ -2271,11 +2391,11 @@
       "query": "withServer",
       "input": 6,
       "spannerCG": {
-        "tokens": 4620,
+        "tokens": 4410,
         "matched": true
       },
       "lcg": {
-        "tokens": 1549,
+        "tokens": 1541,
         "matched": true
       }
     },
@@ -2283,7 +2403,7 @@
       "query": "words",
       "input": 5,
       "spannerCG": {
-        "tokens": 2817,
+        "tokens": 3225,
         "matched": true
       },
       "lcg": {
@@ -2295,7 +2415,7 @@
       "query": "workerChannel",
       "input": 6,
       "spannerCG": {
-        "tokens": 5156,
+        "tokens": 3917,
         "matched": true
       },
       "lcg": {
@@ -2307,7 +2427,7 @@
       "query": "workerCount",
       "input": 6,
       "spannerCG": {
-        "tokens": 5217,
+        "tokens": 5425,
         "matched": true
       },
       "lcg": {
@@ -2331,7 +2451,7 @@
       "query": "writeTerms",
       "input": 6,
       "spannerCG": {
-        "tokens": 3744,
+        "tokens": 3466,
         "matched": true
       },
       "lcg": {

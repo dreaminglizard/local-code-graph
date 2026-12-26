@@ -459,12 +459,14 @@ export class Graph {
   }
   run(cmd,args=[]) {
     const result=this.request(cmd,args);
-    if(readKinds.has(cmd)||['node','explore','evidence','affected'].includes(cmd)){
+    if(readKinds.has(cmd)||['node','explore','evidence','affected','where','overview','context','peek','search'].includes(cmd)){
       // Persist and read these notes with the same revision as the edges.
       // Explicit syntax-only searches need no warning unless strict is set.
       this.gaps??=JSON.parse(this.stmt("SELECT value FROM meta WHERE key='analysisGaps'").get()?.value||'[]');
       if(this.gaps.length){
-        const gaps=this.opt.strict?this.gaps:this.gaps.filter(g=>g.state!=='unsupported'&&g.state!=='off');
+        const lookup=['where','search','peek'].includes(cmd);
+        const gaps=this.opt.strict?this.gaps:this.gaps.filter(g=>
+          g.state==='failed'||g.state==='limit'||(!lookup&&g.state!=='unsupported'&&g.state!=='off'));
         if(gaps.length){result.analysisGaps=gaps;result.incomplete=true;}
       }
     }
@@ -478,8 +480,19 @@ export class Graph {
       if(args.length<1 || args.length>16)throw Error('Specify 1–16 exact names in order.');
       const locations=args.map(query=>{
         const hits=this.exact(query);
-        return {query,status:hits.length===1?'ok':hits.length?'ambiguous':'not-found',
+        const row={query,status:hits.length===1?'ok':hits.length?'ambiguous':'not-found',
           matches:hits.slice(0,this.limit).map(slim),truncated:hits.length>this.limit};
+        // Keep exact locations in input order. Candidates are a separate,
+        // bounded hint and never become matches or compiler observations.
+        if(!hits.length&&query.length>=3&&query.length<=100){
+          const norm=s=>s.replace(/[_ .-]/g,'').toLowerCase();
+          const needle=norm(query);
+          if(needle.length>=3){
+            const suggestions=this.search(query).rows.filter(s=>norm(s.qual).includes(needle)).slice(0,Math.min(2,this.limit));
+            if(suggestions.length)row.suggestions=suggestions.map(slim);
+          }
+        }
+        return row;
       });
       return {status:locations.length===1?locations[0].status:'ok',locations};
     }

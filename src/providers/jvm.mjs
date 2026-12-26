@@ -35,21 +35,40 @@ function jdk() {
     ...(!windows?sub('/usr/lib/jvm'):[])];
   return found.find(d=>d && path.isAbsolute(d) && ['java','javac','jar'].every(n=>fs.existsSync(path.join(d,'bin',n+suffix))));
 }
+// Keep the exact compiler and optional plugins outside Gradle's evictable cache.
+// An explicit override is authoritative. Never run or silently replace a bad JAR.
+export function kotlinStore(){
+  const local=windows?path.join(process.env.LOCALAPPDATA||os.homedir(),'LocalCodeGraph'):
+    path.join(process.env.XDG_DATA_HOME||path.join(os.homedir(),'.local','share'),'local-code-graph');
+  return path.join(local,'toolchains','kotlin-2.3.20');
+}
+export function kotlinInputs(){
+  return [...vendor,serialization,compose].map(([group,name,version,sha])=>({
+    group,name,version,sha,filename:name+'-'+version+'.jar',optional:name===serialization[1]||name===compose[1]
+  }));
+}
 function jars(list=vendor){
   const repo=path.join(process.env.GRADLE_USER_HOME||path.join(os.homedir(),'.gradle'),'caches/modules-2/files-2.1');
   const direct=process.env.LCG_KOTLIN_LIB;
   return list.map(([group,name,version,sha])=>{
-    const dirs=direct&&path.isAbsolute(direct)?[direct]:sub(path.join(repo,group,name,version));
-    const f=dirs.map(folder=>path.join(folder,name+'-'+version+'.jar')).find(x=>fs.existsSync(x));
-    return {file:f,sha};
+    const filename=name+'-'+version+'.jar';
+    let file;
+    if(direct){
+      if(path.isAbsolute(direct)&&fs.existsSync(path.join(direct,filename)))file=path.join(direct,filename);
+    }else{
+      const stable=path.join(kotlinStore(),filename);
+      file=fs.existsSync(stable)?stable:sub(path.join(repo,group,name,version))
+        .map(folder=>path.join(folder,filename)).find(f=>fs.existsSync(f));
+    }
+    return {file,sha,filename};
   });
 }
 export function kotlinBuildTools(){
   const home=jdk();
   if(!home)throw Error('JDK 17+ unavailable');
   const cp=jars().map(r=>{
-    if(!r.file)throw Error('Kotlin 2.3.20 compiler jars unavailable');
-    if(hashJar(r.file)!==r.sha)throw Error('Kotlin dependency checksum mismatch');
+    if(!r.file)throw Error('Missing '+r.filename+'. Run scripts/pin-kotlin.mjs with verified local JARs.');
+    if(hashJar(r.file,checkFile(r.file,120*1024*1024))!==r.sha)throw Error('Kotlin dependency checksum mismatch');
     return r.file;
   });
   return {home,cp,suffix,base};
@@ -60,10 +79,23 @@ export function kotlinAdapterSources(){
 export function kotlinAdapterHash(){
   return digest(JSON.stringify(kotlinAdapterSources().map(p=>digest(fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n')))));
 }
-export function jvmStatus() {
-  const home=jdk();
-  return {jdk:!!home,kotlin:!!home&&jars().every(j=>j.file),kotlinVersion:'2.3.20',
-    serialization:!!jars([serialization])[0].file,compose:!!jars([compose])[0].file};
+export function jvmStatus(verify=false) {
+  const home=jdk(),invalid=[],missing=[];
+  const ready=r=>{
+    if(!r.file){missing.push(r.filename);return false;}
+    if(verify){
+      try{
+        if(hashJar(r.file,checkFile(r.file,120*1024*1024))===r.sha)return true;
+      }catch{ /* A missing or unreadable dependency is never reported as verified. */ }
+      invalid.push(r.filename);
+      return false;
+    }
+    return true;
+  };
+  const compiler=jars().map(ready);
+  return {jdk:!!home,kotlin:!!home&&compiler.every(Boolean),kotlinVersion:'2.3.20',
+    serialization:ready(jars([serialization])[0]),compose:ready(jars([compose])[0]),
+    ...(verify?{missing,invalid}:{})};
 }
 function checkFile(file,limit){
   if(!file || !path.isAbsolute(file) || /^[\\/]{2}/.test(file) || file.includes(path.delimiter) ||
@@ -162,7 +194,7 @@ function kotlinClasspath(root,tmp,cp){
     if(!profile.files.length || ![...tmp.byPath.values()].some(x=>imports.test(x.text)))continue;
     const [jar]=jars([spec]);
     if(jar.file){
-      if(hashJar(jar.file)!==jar.sha)throw Error('Kotlin extension checksum mismatch');
+      if(hashJar(jar.file,checkFile(jar.file,120*1024*1024))!==jar.sha)throw Error('Kotlin extension checksum mismatch');
       extra.push('-Xplugin='+jar.file);
     }
   }
@@ -372,14 +404,7 @@ export async function kotlinBindings(root,files,changed,{force,tools}){
 export function jvmBindings(root,files,changed,kind){
   const home=jdk(),isKt=kind==='kotlin',display=isKt?'Kotlin K2 2.3.20':'javac';
   if(!home)throw Error('JDK 17+ unavailable');
-  const cp=[];
-  if(isKt){
-    for(const r of jars()){
-      if(!r.file)throw Error('Kotlin 2.3.20 compiler jars unavailable');
-      if(hashJar(r.file)!==r.sha)throw Error('Kotlin dependency checksum mismatch');
-      cp.push(r.file);
-    }
-  }
+  const cp=isKt?kotlinBuildTools().cp:[];
   const tmp=stage(root,files,changed);
   // K2 runs once per snapshot. On short runs, optimizing the compiler's
   // own bytecode costs more time and memory than it saves. Keep normal VM

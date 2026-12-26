@@ -26,16 +26,18 @@ node bin/lcg.mjs impact shippingFee --file shipping.ts --root examples/checkout 
 
 ## 토큰 벤치마크
 
-공개 저장소의 함수 192개를 두 도구에 같은 이름으로 한 번씩 질의했습니다. 두 도구 모두 로컬 SQLite를 사용했습니다. 입력 인자와 도구 응답 전체를 `o200k_base`로 세었습니다.
+이 저장소의 공개 함수 202개를 같은 이름으로 한 번씩 조회했습니다. Local Code Graph 1.4.7의 도구 입력과 응답에 사용된 토큰은 SpannerCG보다 **78.0% 적었습니다**. 첫 응답에 줄 번호와 함수 본문 전체가 들어간 경우는 Local Code Graph 182건, SpannerCG 172건이었습니다.
 
-| 측정 항목 | 비교 기준 | Local Code Graph 1.4.5 | 절감률 |
+[![함수 202개 조회에 사용한 토큰 수. SpannerCG 849,123개, Local Code Graph 186,653개](docs/benchmark.svg)](benchmarks/README.md)
+
+| 측정 항목 | 비교 기준 토큰 수 | Local Code Graph 1.4.7 | 절감률 |
 |---|---:|---:|---:|
-| 함수 본문 탐색 192회 | SpannerCG 0.1.19 기본 탐색 816,765 | 176,453 | **78.4%** |
-| 양쪽에서 본문 전체를 맞힌 154건 | SpannerCG 653,479 | 138,527 | 78.8% |
-| 파일과 줄 번호 192건 개별 조회 | ripgrep 2,981 | 2,681 | 10.1% |
-| 같은 위치를 16개씩 묶어 조회 | ripgrep 2,441 | 2,299 | 5.8% |
+| 함수 본문 기본 조회 202건 | SpannerCG 0.1.19 · 849,123 | 186,653 | **78.0%** |
+| 양쪽이 본문 전체를 반환한 162건 | SpannerCG · 675,362 | 143,508 | 78.8% |
+| 파일과 줄 번호 202건 개별 조회 | ripgrep · 3,142 | 2,811 | 10.5% |
+| 같은 위치를 최대 16개씩 13회 조회 | ripgrep · 2,575 | 2,411 | 6.4% |
 
-전체 본문이 응답에 정확히 포함된 건수는 SpannerCG 164건, Local Code Graph 172건이었습니다. 각 도구가 제공하는 주변 문맥의 양이 다릅니다. 위치 조회는 양쪽 모두 192건의 정답 위치를 포함했고, 그래프가 여러 후보를 제시한 경우는 14건이었습니다. 이 표에는 모델 대화와 후속 조회 비용이 들어 있지 않습니다.
+위치 조회에서는 두 도구 모두 202개 위치를 찾았습니다. Local Code Graph가 동명 후보를 더 보여 준 경우는 14건이었습니다. 함수 본문 조회에는 두 도구 모두 로컬 SQLite를 사용했고, 반환하는 주변 문맥의 양은 달랐습니다. 토큰은 입력 인자와 응답 텍스트를 `o200k_base`로 계산했습니다. 초기 설정, 후속 읽기, 모델의 추론과 답변은 제외했습니다.
 
 공개 실험을 재현하려면 `ripgrep`을 설치한 뒤 다음 명령을 실행하세요. 비교용 패키지는 별도 폴더에 설치합니다. 유료 API나 Cloud Spanner 인스턴스를 사용하지 않습니다.
 
@@ -49,10 +51,10 @@ npm run benchmark:bodies -- --check
 
 ## 설치와 연결
 
-[설치 파일](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/local-code-graph-1.4.5.tgz)과 [SHA256SUMS](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/SHA256SUMS)를 내려받으세요. SHA-256을 확인한 뒤 다운로드한 폴더에서 아래 명령을 실행합니다. 이 방식은 npm에서 URL 직접 설치를 차단한 환경에서도 사용할 수 있습니다. 첫 설치에는 npm 의존성을 내려받을 인터넷 연결이 필요합니다.
+[설치 파일](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.7/local-code-graph-1.4.7.tgz)과 [SHA256SUMS](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.7/SHA256SUMS)를 내려받으세요. SHA-256을 확인한 뒤 다운로드한 폴더에서 아래 명령을 실행합니다. 이 방식은 npm에서 URL 직접 설치를 차단한 환경에서도 사용할 수 있습니다. 첫 설치에는 npm 의존성을 내려받을 인터넷 연결이 필요합니다.
 
 ```sh
-npm install -g ./local-code-graph-1.4.5.tgz --ignore-scripts --no-audit --no-fund
+npm install -g ./local-code-graph-1.4.7.tgz --ignore-scripts --no-audit --no-fund
 lcg doctor
 ```
 
@@ -191,6 +193,13 @@ lcg forget --root C:\work --include app --include billing
 ```
 
 선택한 폴더 조합은 독립 캐시로 관리됩니다. MCP의 `include` 배열도 같은 역할을 합니다. 각 폴더의 무시 규칙을 적용하고, 지정하지 않은 형제 저장소는 탐색하지 않습니다. JS/TS는 로컬 패키지 이름과 진입점, Python은 import 경로 등을 사용합니다. 원격 저장소를 내려받거나 RPC 호출을 자동으로 연결하지 않습니다.
+
+## 1.4.7에서 달라진 점
+
+- Python 파일과 CSS가 한 폴더에 있어도 전체 모듈을 참조하면서 요청을 나누어 처리합니다. 메모리나 시간 한도에 걸리면 더 작은 단위로 재시도합니다.
+- 구버전 세션, 빠른 구문 분석, 컴파일러 분석이 서로 다른 색인 파일을 사용합니다. 기존 세션에는 서버를 다시 연결한 뒤 새 버전이 적용됩니다.
+- `lcg health`로 최근 30일간의 MCP 호출 건수, 오류, 빈 색인, 동명 후보와 분석기 누락을 확인합니다. 집계는 로컬에만 저장하며 질의, 경로, 소스와 오류 원문은 기록하지 않습니다. MCP 서버 환경에서 `LCG_METRICS=0`으로 설정하면 이후 집계를 끌 수 있습니다.
+- Kotlin 컴파일러 파일 보관과 Android 테스트 의존성 설정은 [운영 안내](OPERATIONS.ko.md)를 참고하세요.
 
 ## 동작 범위와 보호 장치
 

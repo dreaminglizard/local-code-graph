@@ -18,7 +18,37 @@ const cmp=(a,b)=>a.file.localeCompare(b.file)||a.line-b.line||a.col-b.col;
 const adapter=fileURLToPath(new URL('pyright-worker.cjs',import.meta.url));
 const library=fileURLToPath(new URL('python-stdlib.deflate',import.meta.url));
 
-async function batchCalls(tmp,group,slot,modified,add,profile,reclaimAt){
+// A worker may die after producing some calls. Only commit observations
+// from a complete block. Retry resource failures with smaller requests,
+// never by narrowing the module tree, skipping files or guessing targets.
+export async function boundedRequests(group,visit,profile,depth=0){
+  try{return await visit(group);}
+  catch(e){
+    if(depth>=4||group.length<2||
+      !/^Pyright (?:exited 134\b|.*\(heap limit\)|time limit\b|(?:std)?input closed\b|stdin closed\b)/i.test(e.message))throw e;
+    const mid=Math.ceil(group.length/2);
+    profile.retries=(profile.retries||0)+1;
+    await boundedRequests(group.slice(0,mid),visit,profile,depth+1);
+    await boundedRequests(group.slice(mid),visit,profile,depth+1);
+  }
+}
+async function batchCalls(tmp,group,slot,modified,add,profile,reclaimAt=730){
+  const holder=slot||{server:null};
+  const run=async block=>{
+    const staged=[];
+    await programCalls(tmp,block,holder,modified,(...args)=>staged.push(args),profile,reclaimAt);
+    for(const args of staged)add(...args);
+    modified=[];
+    if(holder.heap>=reclaimAt)holder.releaseTypes=true;
+  };
+  try{
+    if(!group.length)await run([]);
+    for(let i=0;i<group.length;i+=64)await boundedRequests(group.slice(i,i+64),run,profile);
+  }finally{
+    if(!slot)await holder.server?.dispose();
+  }
+}
+async function programCalls(tmp,group,slot,modified,add,profile,reclaimAt){
   const encode=input=>JSON.stringify({code:tmp.code,...input});
   const send=async input=>{
     const response=JSON.parse(await child.request(typeof input==='string'?input:encode(input)));
@@ -66,16 +96,16 @@ async function batchCalls(tmp,group,slot,modified,add,profile,reclaimAt){
     if(!child){
       profile.starts=(profile.starts||0)+1;
       const readable=[base,tmp.work,adapter,library].flatMap(s=>process.platform==='win32'?[s,s[0].toLowerCase()+s.slice(1)]:[s]);
-      child=compilerPipe(process.execPath,['--max-old-space-size=1050','--permission','--expose-gc',...readable.map(s=>'--allow-fs-read='+s),
+      child=compilerPipe(process.execPath,['--max-old-space-size=1536','--permission','--expose-gc',...readable.map(s=>'--allow-fs-read='+s),
         adapter,base],tmp,'Pyright',240000);
       const start=slot?.bootstrap??{};
       start.frame??=encode({files:files(tmp.byPath.keys())});
       if(await send(start.frame)!==true)throw Error('Invalid Pyright startup');
       modified=[];
     }
-    for(let i=offset;i<group.length;i+=256){
-      const chunk=group.slice(i,i+256);
-      accept(chunk,await send({files:i?[]:files(modified),jobs:jobs(chunk),reclaimAt}));
+    if(offset<group.length){
+      const chunk=group.slice(offset);
+      accept(chunk,await send({files:offset?[]:files(modified),jobs:jobs(chunk),reclaimAt}));
     }
     if(slot&&!child.failed){slot.server=child;keep=true;}
   }finally{
@@ -102,7 +132,7 @@ export async function runGroups(groups,concurrency,visit){
 // shell, npm, pip, workspace plugin, IDE process or repository configuration.
 async function withServer(tmp,body){
   const readable=[base,tmp.work].flatMap(s=>process.platform==='win32'?[s,s[0].toLowerCase()+s.slice(1)]:[s]);
-  const child=spawn(process.execPath,['--max-old-space-size=1050','--permission',...readable.map(s=>'--allow-fs-read='+s),
+  const child=spawn(process.execPath,['--max-old-space-size=1792','--permission',...readable.map(s=>'--allow-fs-read='+s),
     '--allow-worker',binary,'--stdio'],{
       cwd:tmp.work,env:tmp.env,windowsHide:true,stdio:['pipe','pipe','pipe']});
   const close=once(child,'close');
@@ -287,7 +317,12 @@ function collectBinding(sites,bound){
 // single worker. Always keep the complete project available to each one.
 export function streamBudget(files,free=os.freemem(),cores=os.availableParallelism()){
   const mib=free/1048576;
-  const large=files.length>=640||files.reduce((n,f)=>n+f.bytes,0)>=8*1024*1024;
+  const size=files.reduce((n,f)=>n+f.bytes,0);
+  const large=files.length>=640||size>=8*1024*1024;
+  if(size>=10*1024*1024){
+    const slots=Math.min(cores>=12?3:cores>=6?2:1,mib>=8200?3:mib>=4096?2:1);
+    return {slots,bytes:2600000,jobs:1370,heap:mib<2048?425:590};
+  }
   if(large&&mib<1024)return {slots:1,bytes:3300000,jobs:1550,heap:530};
   if(!large||mib<1536||cores<6||(mib<2304&&cores<8))return {slots:1,bytes:6100000,jobs:2950,heap:890};
   // Extra compiler processes use shorter batches on machines that have CPU
@@ -381,6 +416,7 @@ async function streamFirstBuild(slot,db,files,changed,feed,status,started){
     libraryReads:results.reduce((s,r)=>s+r.profile.libraryReads,0),
     starts:results.reduce((s,r)=>s+(r.profile.starts||0),0),
     evictions:results.reduce((s,r)=>s+(r.profile.evictions||0),0),
+    retries:results.reduce((s,r)=>s+(r.profile.retries||0),0),
     retainedHeap:Math.max(...results.map(r=>r.profile.retainedHeap||0)),
     lanes:results.map(r=>[r.queries,r.batches,r.profile.resolve,r.profile.heapMiB]),
     candidateJobs:queries,selected:queries
@@ -400,8 +436,7 @@ async function streamPart(slot,db,take,changed,feed,status,started,budget){
   const flush=async()=>{
     if(!queue.length)return;
     if(!slot.server||slot.releaseTypes)batches++;
-    await batchCalls(slot.tmp,queue,slot,[],add,profile,
-      budget.slots>1&&n<budget.jobs&&bytes<budget.bytes?budget.heap:undefined);
+    await batchCalls(slot.tmp,queue,slot,[],add,profile,Math.min(730,budget.heap));
     queries+=queue.length;
     sites.clear();queue=[];
   };
@@ -427,7 +462,7 @@ async function streamPart(slot,db,take,changed,feed,status,started,budget){
     }
   }
   await flush();
-  slot.releaseTypes=false;
+  slot.releaseTypes=slot.heap>=Math.min(730,budget.heap);
   profile.requests=Math.round(performance.now()-queriesStart);
   profile.waiting=Math.round(profile.waiting);
   profile.candidateJobs=profile.selected=queries;
@@ -463,7 +498,7 @@ export async function pythonBindings(root,files,changed,db,prior=null,{retain=fa
     // A changed source inventory invalidates the import resolver. Give
     // fresh Programs every file, and re-query every caller, including the
     // ones in untouched files whose syntax is in the committed graph.
-    if(!dirty&&!hot&&direct&&retain&&prior&&files.length>=96){
+    if(!dirty&&!hot&&direct&&files.length>=96){
       return streamFirstBuild(slot,db,files,changed,null,status,started);
     }
     const selection=dirty&&revision&&await pythonScope(tmp,prior,revision,closure);
@@ -482,9 +517,10 @@ export async function pythonBindings(root,files,changed,db,prior=null,{retain=fa
     // Pyright's type caches on large projects without partitioning imports.
     const groups=[];
     const budget=pythonBudget();
-    if(direct){
-      budget.bytes=8400000;
-      budget.jobs=4200;
+    if(files.length>=640||files.reduce((s,f)=>s+f.bytes,0)>=8*1024*1024){
+      budget.bytes=2400000;
+      budget.jobs=1450;
+      budget.concurrency=os.freemem()>=6200*1024*1024?budget.concurrency:1;
     }
     let part=[],bytes=0;
     for(const job of jobs){
@@ -506,39 +542,46 @@ export async function pythonBindings(root,files,changed,db,prior=null,{retain=fa
         await batchCalls(tmp,group,retain&&group===groups.at(-1)?slot:null,modified,add,profile);
         responses+=group.length;
       });
-    }else await runGroups(groups,budget.concurrency,group=>withServer(tmp,async (request,notify)=>{
-      batches++;
-      const outgoing=async job=>{
-        const f=tmp.byPath.get(job.file),start={line:job.line-1,character:job.col-1};
-        const range={start,end:{line:start.line,character:start.character+job.name.length}};
-        const item={name:job.name,kind:12,uri:uri(f.dest),range,selectionRange:range};
-        let edges;
-        try {
-          edges=await request('callHierarchy/outgoingCalls',{item});
+    }else await runGroups(groups,budget.concurrency,part=>boundedRequests(part,async group=>{
+      const observed=[],issues=new Set();
+      let completed=0;
+      await withServer(tmp,async (request,notify)=>{
+        batches++;
+        const outgoing=async job=>{
+          const f=tmp.byPath.get(job.file),start={line:job.line-1,character:job.col-1};
+          const range={start,end:{line:start.line,character:start.character+job.name.length}};
+          const item={name:job.name,kind:12,uri:uri(f.dest),range,selectionRange:range};
+          let edges;
+          try {
+            edges=await request('callHierarchy/outgoingCalls',{item});
+          }
+          catch(e){if(!e.message.startsWith('Pyright RPC'))throw e;issues.add(job.file);return;}
+          completed++;
+          for(const edge of edges||[]){
+            if(!edge.to.uri.startsWith('file:'))continue;
+            const target=tmp.lookup(fileURLToPath(edge.to.uri));
+            if(target)for(const r of edge.fromRanges)observed.push([job.file,r.start,target,edge.to.selectionRange.start]);
+          }
+        };
+        // Keep a document open for the lifetime of this bounded server. Reopening
+        // it at each block boundary invalidates Pyright's shared dependency cache.
+        // Relying on disk discovery alone can omit valid calls.
+        const opened=new Set();
+        for(let i=0;i<group.length;i+=64){
+          const block=group.slice(i,i+64);
+          for(const job of block){
+            if(opened.has(job.file))continue;
+            opened.add(job.file);
+            const file=tmp.byPath.get(job.file);
+            notify('textDocument/didOpen',{textDocument:{uri:uri(file.dest),languageId:'python',version:1,text:file.text}});
+          }
+          await Promise.all(block.map(outgoing));
         }
-        catch(e){if(!e.message.startsWith('Pyright RPC'))throw e;failed.add(job.file);return;}
-        responses++;
-        for(const edge of edges||[]){
-          if(!edge.to.uri.startsWith('file:'))continue;
-          const target=tmp.lookup(fileURLToPath(edge.to.uri));
-          if(target)for(const r of edge.fromRanges)add(job.file,r.start,target,edge.to.selectionRange.start);
-        }
-      };
-      // Keep a document open for the lifetime of this bounded server. Reopening
-      // it at each block boundary invalidates Pyright's shared dependency cache.
-      // Relying on disk discovery alone can omit valid calls.
-      const opened=new Set();
-      for(let i=0;i<group.length;i+=64){
-        const block=group.slice(i,i+64);
-        for(const job of block){
-          if(opened.has(job.file))continue;
-          opened.add(job.file);
-          const file=tmp.byPath.get(job.file);
-          notify('textDocument/didOpen',{textDocument:{uri:uri(file.dest),languageId:'python',version:1,text:file.text}});
-        }
-        await Promise.all(block.map(outgoing));
-      }
-    }));
+      });
+      for(const args of observed)add(...args);
+      for(const file of issues)failed.add(file);
+      responses+=completed;
+    },profile));
     if(!responses&&jobs.length)throw Error('Pyright unable to resolve any requests');
     profile.requests=Math.round(performance.now()-planned);
     const entries=[...bound.values()].filter(Boolean);

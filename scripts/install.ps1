@@ -10,7 +10,8 @@ $npm = Get-Command npm.cmd -CommandType Application | Select-Object -First 1 -Ex
 $version = [Version]((& $node -p 'process.versions.node').Trim())
 if ($version.Major -lt 24) { throw 'Node.js 24 or newer is required.' }
 if (-not $Archive) {
-  $Archive = Join-Path $PSScriptRoot '..\dist\local-code-graph-1.4.5.tgz'
+  $package = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '..\package.json') -Encoding utf8 | ConvertFrom-Json
+  $Archive = Join-Path $PSScriptRoot ("..\dist\local-code-graph-" + $package.version + ".tgz")
 }
 $Archive = (Resolve-Path -LiteralPath $Archive).Path
 # npm's separate update notifier can contact the registry even in offline
@@ -32,6 +33,11 @@ if (Test-Path -LiteralPath $target) {
 if ($LASTEXITCODE -ne 0) { throw 'Offline package installation failed.' }
 $cli = Join-Path $target 'bin\lcg.mjs'
 if (-not $SkipKotlinCache) {
+  $pin = Join-Path $target 'scripts\pin-kotlin.mjs'
+  if (Test-Path -LiteralPath $pin -PathType Leaf) {
+    & $node $pin --if-available
+    if ($LASTEXITCODE -ne 0) { throw 'Could not verify the pinned Kotlin compiler. Check the local JARs.' }
+  }
   $prepare = Join-Path $target 'scripts\prepare-kotlin.mjs'
   if (Test-Path -LiteralPath $prepare -PathType Leaf) {
     & $node $prepare --if-available

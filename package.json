@@ -1,6 +1,6 @@
 {
   "name": "local-code-graph",
-  "version": "1.4.5",
+  "version": "1.4.7",
   "description": "Offline, incremental code navigation for coding agents. Trace calls and change impact with a local CLI and MCP server.",
   "type": "module",
   "bin": {
@@ -32,7 +32,7 @@
     "demo": "node scripts/demo.mjs",
     "pack:offline": "node scripts/pack-offline.mjs",
     "benchmark": "node benchmarks/navigation.mjs",
-    "benchmark:check": "node benchmarks/navigation.mjs --check",
+    "benchmark:check": "node benchmarks/navigation.mjs --check && node benchmarks/check-public.mjs",
     "benchmark:bodies": "node --test benchmarks/body.test.mjs && node benchmarks/bodies.mjs"
   },
   "dependencies": {

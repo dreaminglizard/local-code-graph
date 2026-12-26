@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
+from itertools import chain
 import json
 import os
 from pathlib import Path
@@ -40,6 +41,45 @@ def metadata(raw, aar):
     return raw
 
 
+TEST_MODULES = {
+    "junit:junit", "org.hamcrest:hamcrest-core", "org.hamcrest:hamcrest-library",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm",
+    "androidx.test:core", "androidx.test:monitor", "androidx.test:runner",
+    "androidx.test.ext:junit", "androidx.test.espresso:espresso-core",
+    "androidx.test.espresso:espresso-idling-resource", "androidx.compose.ui:ui-test-android",
+    "androidx.compose.ui:ui-test-junit4-android",
+}
+
+
+def class_data(path):
+    raw = checked(path)
+    # Gradle renders its local content directory as hex without leading zeroes.
+    if hashlib.sha1(raw, usedforsecurity=False).hexdigest() != path.parent.name.lower().zfill(40):
+        raise ValueError(f"Corrupt Gradle cache entry {path.name}")
+    return metadata(raw, path.suffix == ".aar")
+
+
+def test_libraries(cache, requested):
+    seen = set()
+    for coordinate in sorted(requested):
+        module, _, version = coordinate.rpartition(":")
+        if module not in TEST_MODULES or not re.fullmatch(r"\d+(?:\.\d+){1,3}", version):
+            raise ValueError("Expected an allowed test library with a fixed numeric version")
+        if module in seen:
+            raise ValueError("Specify one version per test library")
+        seen.add(module)
+        group, artifact = module.split(":")
+        directory = cache / group / artifact / version
+        candidates = [p for p in directory.glob("*/*") if p.suffix in {".aar", ".jar"}
+                      and not re.search(r"-(?:sources|javadoc|tests|lint)\.", p.name)]
+        if len(candidates) != 1:
+            raise ValueError(f"Missing or ambiguous local dependency {coordinate}")
+        jar = class_data(candidates[0])
+        if not jar:
+            raise ValueError(f"No compiled classes in {coordinate}")
+        yield coordinate, jar
+
+
 def libraries(cache):
     for group in sorted(cache.iterdir()):
         if not group.is_dir() or not ALLOWED.fullmatch(group.name):
@@ -60,23 +100,44 @@ def libraries(cache):
                 if len(sources) != 1:
                     raise ValueError(f"Ambiguous local artifact {module.name} {ver.name}")
                 path = sources[0]
-                raw = checked(path)
-                # Match Gradle's local content directory before extracting.
-                # Gradle renders file keys as hex integers without leading zeroes.
-                if hashlib.sha1(raw, usedforsecurity=False).hexdigest() != path.parent.name.lower().zfill(40):
-                    raise ValueError(f"Corrupt Gradle cache entry {path.name}")
-                jar = metadata(raw, path.suffix == ".aar")
+                jar = class_data(path)
                 if jar:
                     yield f"{group.name}:{module.name}:{ver.name}", jar
                 break
 
 
-def prepare(dest, cache, resources=None):
+def pinned_libraries(profile, replace_resources):
+    # Updating a resource file or adding test libraries must not also pick up
+    # unrelated versions that appeared in the shared Gradle cache.
+    data = json.loads(checked(profile))
+    entries = data.get("entries")
+    if data.get("schema") != 1 or not isinstance(entries, list) or not 0 < len(entries) <= 180:
+        raise ValueError("Invalid base classpath")
+    seen = set()
+    for item in entries:
+        name, key = item["artifact"], item["hash"]
+        if not re.fullmatch("[0-9a-f]{64}", key) or not re.fullmatch(r"[\w.:-]{1,256}", name):
+            raise ValueError("Invalid base classpath entry")
+        if name in seen:
+            raise ValueError("Duplicate base classpath entry")
+        seen.add(name)
+        if name == "local:android-resources" and replace_resources:
+            continue
+        if name.rpartition(":")[0] in TEST_MODULES:
+            raise ValueError("Use a production profile as the base for test libraries")
+        raw = checked(profile.parent / (key + ".jar"))
+        if digest(raw) != key or not metadata(raw, False):
+            raise ValueError("Base dependency fingerprint mismatch")
+        yield name, raw
+
+
+def prepare(dest, cache, resources=None, tests=(), base_profile=None):
     dest.mkdir(mode=0o700, parents=True, exist_ok=True)
     if dest.is_symlink() or dest.resolve() != dest.absolute():
         raise ValueError("Choose a regular local profile directory")
     entries, total = [], 0
-    for artifact, jar in libraries(cache):
+    production = pinned_libraries(base_profile, resources is not None) if base_profile else libraries(cache)
+    for artifact, jar in chain(production, test_libraries(cache, tests)):
         total += len(jar)
         if total > 384 * 1024 * 1024 or len(entries) >= 180:
             raise ValueError("Classpath size limit exceeded")
@@ -99,6 +160,8 @@ def prepare(dest, cache, resources=None):
             if not z.namelist() or not all(re.fullmatch(r"(?:[\w]+/)+R(?:\$[\w]+)?\.class", k)
                                          for k in z.namelist()):
                 raise ValueError("Expected only generated R classes")
+        if total + len(raw) > 384 * 1024 * 1024 or len(entries) >= 180:
+            raise ValueError("Classpath size limit exceeded")
         key = digest(raw)
         file = dest / (key + ".jar")
         if file.exists():
@@ -127,13 +190,16 @@ def main():
     p.add_argument("--cache", type=Path, default=default_gradle / "caches/modules-2/files-2.1")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--resources", type=Path, help="Optional existing Android compile R.jar")
+    p.add_argument("--base-profile", type=Path, help="Reuse a previously verified production classpath.json")
+    p.add_argument("--test-library", action="append", default=[], metavar="GROUP:NAME:VERSION",
+                   help="Include an explicitly selected test dependency from the local Gradle cache (repeatable)")
     p.add_argument("--update", action="store_true", help="Back up and update the selected root associations")
     p.add_argument("--root", type=Path, action="append", default=[],
                    help="Associate this local profile with this specific project root (repeatable)")
     args = p.parse_args()
-    if any(str(x).startswith(("\\\\", "//")) for x in (args.out, args.cache, args.resources, *args.root)):
+    if any(str(x).startswith(("\\\\", "//")) for x in (args.out, args.cache, args.base_profile, args.resources, *args.root)):
         sys.exit("Use local paths only")
-    profile = prepare(args.out.absolute(), args.cache, args.resources)
+    profile = prepare(args.out.absolute(), args.cache, args.resources, args.test_library, args.base_profile)
     print(profile)
     for root in args.root:
         root = root.resolve(strict=True)

@@ -13,7 +13,7 @@ import { attachScip,finishScip } from './scip.mjs';
 import { resident } from './resident.mjs';
 import { kotlinBindings } from './providers/jvm.mjs';
 
-const engineVersion='1.4.5-3';
+const engineVersion='1.4.7-1';
 const round=ms=>Math.round(ms*10)/10;
 class Retry extends Error {}
 function parseFeed(files){
@@ -35,7 +35,7 @@ async function readBeforeParse(root,files,inputs,workers){
     inputs.clear();
   }
 }
-export async function synchronize(db,root,options={}) {
+export async function synchronize(db,root,options={},read) {
   let waited=0;
   for(let tries=0;;tries++) {
     let release;
@@ -46,7 +46,13 @@ export async function synchronize(db,root,options={}) {
         waited+=performance.now()-start;
       });
       if(waited>=20)result.writerWaitMs=round(waited);
-      return result;
+      if(!read)return result;
+      // Pin the requested revision in WAL before releasing the build lease.
+      // A cached reader may have raced with a commit from another process.
+      return transaction(db,()=>{
+        if((meta(db,'revision')||'0')!==result.revision)throw new Retry('Graph advanced before read.');
+        return {sync:result,data:read()};
+      },'DEFERRED');
     }
     catch(e) {
       if(tries>=2 || (!(e instanceof Retry) && !['ENOENT','ESTALE'].includes(e.code) &&
@@ -79,7 +85,11 @@ async function build(db,root,options,claim) {
   }
   const verificationOnly=!force&&options.verify&&pending.every(f=>previous.get(f.path)?.stamp===f.stamp);
   const tools=toolchain(root,snapshot.files,mode);
-  if(force||options.scip||pending.length||old.size||meta(db,'mode')!==mode||meta(db,'config')!==config.key||meta(db,'tools')!==tools){
+  // Failed tools must recover even if no source changed. Concurrent readers
+  // share one retry per minute. Explicit verification bypasses the cooldown.
+  const retryFailed=!force&&mode!=='fast'&&JSON.parse(meta(db,'analysisGaps')||'[]').some(g=>g.state==='failed')&&
+    (options.verify||Date.now()-Number(meta(db,'lastFailure')||0)>=60000);
+  if(force||retryFailed||options.scip||pending.length||old.size||meta(db,'mode')!==mode||meta(db,'config')!==config.key||meta(db,'tools')!==tools){
     await claim();
     if((meta(db,'revision')||'0')!==version)throw new Retry('Another writer finished this snapshot.');
   }
@@ -105,7 +115,9 @@ async function build(db,root,options,claim) {
       for(const f of pending)f.hash=early.get(f.path).hash;
       beginCompiler('kotlin',()=>kotlinBindings(root,group,early,{force,tools}));
     }
-  }else if(cold&&pending.every(f=>f.lang==='python'||isJS(f))){
+  }else if(cold){
+    // CSS, templates and other languages do not participate in Pyright's
+    // source tree and must not disable the bounded Python pipeline.
     const group=pending.filter(f=>f.lang==='python');
     if(group.length>=96&&group.length<=1800&&group.reduce((n,f)=>n+f.bytes,0)<=18*1024*1024){
       const {pythonBindings}=await import('./providers/python.mjs');
@@ -164,14 +176,14 @@ async function build(db,root,options,claim) {
     if(!parsedAt)feed?.cancel();
     if(!overlapTypescript)await joinCompiler();
   }
-  const needsLinks=force || changed.size>0 || old.size>0 || meta(db,'mode')!==mode || meta(db,'config')!==config.key ||
+  const needsLinks=force || retryFailed || changed.size>0 || old.size>0 || meta(db,'mode')!==mode || meta(db,'config')!==config.key ||
     meta(db,'tools')!==tools || (mode!=='fast' && contentOnly.some(nativeFile)) || !!options.scip ||
     (contentOnly.length>0&&['active','off'].includes(meta(db,'scip')));
   const details={added,updated,removed:old.size,unchanged:snapshot.files.length-changed.size-contentOnly.length,contentOnly:contentOnly.length,skipped:snapshot.skipped,pool};
   if(shards)details.shards={count:shards.total,reused:shards.reused,bytes:shards.bytes,inventory:shards.key,reparsed:!!options.verify};
   if(!needsLinks && !touch.length && !contentOnly.length) {
     if((meta(db,'revision')||'0')!==version) throw new Retry('Another writer changed the graph.');
-    return {...details,ms:round(performance.now()-begin),cached:true};
+    return {...details,revision:version,ms:round(performance.now()-begin),cached:true};
   }
   let verified;
   if(needsLinks) {
@@ -235,6 +247,7 @@ async function build(db,root,options,claim) {
       else relink(db,verified,config.byName,root,writer.pending,scope);
       const linksAt=performance.now();
       persistAnalysis(db,verified);
+      setMeta(db,'lastFailure',verified.reports.some(r=>r.state==='failed')?Date.now():0);
       finishScip(db,verified,options.scip);
       if(refresh)refresh();
       else if(scope===null)refreshLexicon(db);
@@ -249,7 +262,7 @@ async function build(db,root,options,claim) {
     setMeta(db,'updated',new Date().toISOString());
   });
   if(!options.members?.length) register(root,stats(db));
-  return {...details,ms:round(performance.now()-begin),cached:!needsLinks&&!contentOnly.length,
+  return {...details,revision:String(Number(version)+1),ms:round(performance.now()-begin),cached:!needsLinks&&!contentOnly.length,
     stages,
     timing:{scan:round(scanned-begin),parse:round(parsedAt-scanned),check:round(checkedAt-parsedAt),commit:round(performance.now()-checkedAt)}};
 }

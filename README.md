@@ -44,32 +44,31 @@ Tests checkout.test.ts
 
 ### Install the CLI globally
 
-Download [local-code-graph-1.4.5.tgz](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/local-code-graph-1.4.5.tgz) and [SHA256SUMS](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.5/SHA256SUMS) from the [v1.4.5 release](https://github.com/dreaminglizard/local-code-graph/releases/tag/v1.4.5). Check the archive's SHA-256, then run these commands in the download directory. Installing from a local file works with npm configurations that block direct URL installs. The first install downloads runtime dependencies.
+Download [local-code-graph-1.4.7.tgz](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.7/local-code-graph-1.4.7.tgz) and [SHA256SUMS](https://github.com/dreaminglizard/local-code-graph/releases/download/v1.4.7/SHA256SUMS) from the [v1.4.7 release](https://github.com/dreaminglizard/local-code-graph/releases/tag/v1.4.7). Check the archive's SHA-256, then run these commands in the download directory. Installing from a local file works with npm configurations that block direct URL installs. The first install downloads runtime dependencies.
 
 ```sh
-npm install -g ./local-code-graph-1.4.5.tgz --ignore-scripts --no-audit --no-fund
+npm install -g ./local-code-graph-1.4.7.tgz --ignore-scripts --no-audit --no-fund
 lcg doctor
 ```
 
-To prepare a disconnected machine, run `npm ci` and `npm run pack:offline` in a checkout on a connected machine. Transfer the **locally bundled** file from `dist/` and install with `npm install -g --offline --ignore-scripts --no-audit --no-fund --no-update-notifier ./local-code-graph-1.4.5.tgz`. Optional compilers are separate. The CLI install leaves agent settings alone.
+To prepare a disconnected machine, run `npm ci` and `npm run pack:offline` in a checkout on a connected machine. Transfer the **locally bundled** file from `dist/` and install with `npm install -g --offline --ignore-scripts --no-audit --no-fund --no-update-notifier ./local-code-graph-1.4.7.tgz`. Optional compilers are separate. The CLI install leaves agent settings alone.
 
 ## Token benchmarks
 
-[![Default explore requests over 192 functions cost 816,765 tokens with local SpannerCG and 176,453 with Local Code Graph](docs/benchmark.svg)](benchmarks/README.md)
+**Local Code Graph used 78.0% fewer tool tokens** across 202 function lookups in this repository. The default response included the complete, line-numbered function for 182 queries with Local Code Graph and 172 with SpannerCG. Both ran on local SQLite.
 
-**78.4% fewer tool tokens** on this repository's 192 function queries. Both tools received the same symbol names with their default exploration settings. SpannerCG 0.1.19 used its local SQLite backend. LCG 1.4.5 returned the entire numbered function in 172 cases, SpannerCG in 164. For the 154 exact matches shared by both, the reduction was 78.8%.
+[![202 function lookups. SpannerCG used 849,123 tokens and returned 172 whole functions. Local Code Graph used 186,653 tokens and returned 182.](docs/benchmark.svg)](benchmarks/README.md)
 
-These counts cover arguments and responses. Tool output varies in scope. For simple file-and-line lookups, the difference was smaller.
-
-| Workload | Baseline | Local Code Graph | Reduction |
+| Workload | Baseline tokens | Local Code Graph 1.4.7 | Reduction |
 |---|---:|---:|---:|
-| 192 individual locations, compact ripgrep vs LCG | 2,981 | 2,681 | 10.1% |
-| The same locations, batched 16 at a time | 2,441 | 2,299 | 5.8% |
-| 192 function lookups, local SpannerCG vs LCG | 816,765 | 176,453 | 78.4% |
+| 202 default function lookups | SpannerCG 0.1.19 · 849,123 | 186,653 | **78.0%** |
+| 162 lookups where both returned the entire function | SpannerCG · 675,362 | 143,508 | 78.8% |
+| 202 individual file and line lookups | ripgrep · 3,142 | 2,811 | 10.5% |
+| Same locations in 13 batches of up to 16 | ripgrep · 2,575 | 2,411 | 6.4% |
 
-For the first two rows, each tool included all expected locations. LCG offered additional candidates for 14 names.
+Both location tools found all 202 expected locations. Local Code Graph listed additional candidates for 14 names. The token counts cover JSON arguments and returned text, using `o200k_base`. The tools include different surrounding context. Setup, model reasoning, follow-up reads and generated answers are outside the measurement.
 
-[Reproduce the measurements, inspect misses and see where usage increased →](benchmarks/README.md)
+[Reproduce the comparison](benchmarks/README.md) · [Function results](benchmarks/public-bodies.json) · [Location results](benchmarks/public-results.json)
 
 ## Connect an agent
 
@@ -115,6 +114,14 @@ The default MCP server needs an absolute project `root` or an indexed `repo` on 
 - **Incremental updates.** A query synchronizes changed files. Long-lived MCP sessions can reuse compiler state. Numbered source is rechecked against the index. Treat ambiguous candidates and incomplete analysis as prompts to inspect more code.
 - **Privacy.** The index respects ignore rules and stores paths, symbols, relationships, hashes and some diagnostics in a local, unencrypted cache. Set `LCG_HOME` to relocate it. `lcg forget --root /absolute/project` removes a project's local graph. A connected agent may send returned code to its model provider. Review your client's data policy and add private paths to `.lcgignore`.
 - **More workflows.** Generate a local interactive report with `lcg report checkout --out graph.html`, export SCIP or split parsing across workers. Reports can contain filenames and project structure. [Operations reference in Korean](OPERATIONS.ko.md)
+
+## Checking local operation
+
+`lcg health` summarizes the last 30 UTC days of local MCP calls by client family and tool. `lcg health --json` also includes daily buckets. An error, a lookup miss, an ambiguous match and a missing compiler are separate flags. One request can set several flags. These counts include integration tests and say nothing about tasks that made no MCP request. Only coarse counters are stored in `health.sqlite` in the local cache. No requests, source, project identifiers, client strings, paths or error messages are recorded there. Set `LCG_METRICS=0` in the MCP server environment and restart that server to stop collection. This does not erase existing counters.
+
+Version 1.4.7 stores compiler-checked and syntax-only graphs in separate files. It copies the last committed legacy snapshot on first access, including any validated SCIP import, and rechecks the project. Older sessions can continue to write to their original files without overwriting the new graph. Reconnect those sessions to pick up the new server. `lcg forget` clears both variants and the selected project’s legacy graph. The stdio server allows three independent projects to make progress concurrently, preserving request order per root. A missing provider is retried on verification or after one minute. A failed refresh cannot replace a previously checked revision with guesses.
+
+Use `node scripts/pin-kotlin.mjs --from <absolute-local-directory>` to preserve verified Kotlin JARs outside the Gradle cache and `--check` to validate the store. The utility does not download packages. Run `lcg doctor --json` for the active toolchain. Android projects can pin an existing production classpath with `--base-profile` and add explicit test coordinates with repeated `--test-library` arguments to `scripts/android-classpath.py`. Keep the production and test profiles separate.
 
 ## Contributing
 

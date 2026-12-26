@@ -7,6 +7,7 @@ import { findRoot } from './files.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { once } from 'node:events';
+import { countCall } from './health.mjs';
 
 const modes=['evidence','focus','brief','explore','peek','overview','search','context','node','source','read'];
 const traces=['callers','callees','refs','impact','tests','affected','path'];
@@ -41,10 +42,10 @@ export const tools=[
      column:int(1,2097153,'Read only, 1-based UTF-16.'),
      lines:int(0,200,'Lines. Zero hides code except read.')}),
   tool('graph_trace','호출 경로와 영향 분석',
-    'Trace calls, references, change impact or tests. Batch several queries with one kind.',
+    'For symbols use query or batch with one kind. For changed files use kind affected with files only.',
     {...common,kind:{type:'string',enum:traces},query:str('Symbol or file:line.'),batch:batch(true),
      to:str('Path destination.'),toFile:str('Destination file.'),
-     files:{type:'array',maxItems:100,minItems:1,items:{type:'string',maxLength:512},description:'Changed files.'}},
+     files:{type:'array',maxItems:100,minItems:1,items:{type:'string',maxLength:512},description:'Use only with affected. Omit batch and query.'}},
     ['kind']),
   tool('graph_status','로컬 그래프 상태',
     'Inspect diagnostics, verify hashes or list projects.',
@@ -86,7 +87,7 @@ function fixedProject(input){
   }
   return {root,dev:st.dev,ino:st.ino,list};
 }
-async function call(name,values,fixed) {
+async function call(name,values,fixed,observe) {
   const definition=tools.find(t=>t.name===name);
   if(!definition) throw Error('Unknown graph tool.');
   if(!values || typeof values!=='object' || Array.isArray(values)) throw Error('Provide an arguments object.');
@@ -108,6 +109,10 @@ async function call(name,values,fixed) {
     opt.root=fixed.root;
     opt.boundDirectory={dev:fixed.dev,ino:fixed.ino};
   }
+  if(files&&(items||query||to||opt.file||opt.toFile||!['impact','affected'].includes(kind)))
+    throw Error('File impact needs kind="affected" with files alone. For symbol impact use kind="impact" with query or batch and omit files.');
+  if(kind==='affected'&&!files)throw Error('Use kind="affected" with files alone, or kind="impact" with query or batch.');
+  if(name==='graph_trace'&&kind!=='path'&&(to||opt.toFile))throw Error('Use to and toFile only with kind="path".');
   const sharedView=names&&view&&view!=='overview'&&!items&&!query&&!to&&!opt.toFile&&opt.column===undefined&&opt.line===undefined;
   if(items || (name==='graph_explore'&&(to||view==='focus'||sharedView))){
     if((names&&!sharedView)||files||items&&(query||to||opt.toFile||opt.column!==undefined||opt.line!==undefined))
@@ -116,6 +121,7 @@ async function call(name,values,fixed) {
     const entries=items||(sharedView?names.map(query=>({query,view})):[{query,to,toFile:opt.toFile,view,line:opt.line,column:opt.column}]);
     const jobs=batchJobs(entries,values,kind);
     const response=await execute('batch',jobs,opt);
+    observe(response);
     const summary=formatBatch(response,jobs,opt.format==='full');
     return {content:[{type:'text',text:(opt.root?'':'Project: '+response.root+'\n')+summary}],
       isError:response.results.every(x=>x.status==='error')};
@@ -131,7 +137,7 @@ async function call(name,values,fixed) {
     if(opt.column!==undefined && cmd!=='read') throw Error('column requires view read.');
     if(['read','source'].includes(cmd) && !query && !opt.file) throw Error('Supply a file path.');
   } else if(name==='graph_trace') {
-    cmd=kind;
+    cmd=files?'affected':kind;
     if(cmd==='affected') {
       if(!files?.length) throw Error('Specify changed files explicitly.');
       args=files;
@@ -144,6 +150,7 @@ async function call(name,values,fixed) {
     opt.verify=action==='verify';
   }
   const r=await execute(cmd,args,opt);
+  observe(r);
   const full=(opt.format==='full' && cmd!=='where') || name==='graph_status';
   const prefix=r.root && (full || !opt.root)?'Project: '+r.root+'\n':'';
   return {content:[{type:'text',text:prefix+(full?render(r,12000):compact(r,12000))}],isError:false};
@@ -151,7 +158,7 @@ async function call(name,values,fixed) {
 function fail(id,code,message) {return {jsonrpc:'2.0',id,error:{code,message}};}
 export function connection({root}={}) {
   const fixed=root===undefined?null:fixedProject(root);
-  let ready=false;
+  let ready=false,client,warned=false;
   return async message=>{
     if(!message || typeof message!=='object' || message.jsonrpc!=='2.0' || typeof message.method!=='string')
       return fail(message?.id??null,-32600,'Invalid JSON-RPC request');
@@ -161,6 +168,7 @@ export function connection({root}={}) {
     const ok=result=>({jsonrpc:'2.0',id,result});
     if(method==='initialize') {
       ready=true;
+      client=params?.clientInfo?.name;
       return ok({protocolVersion:protocols.includes(params?.protocolVersion)?params.protocolVersion:protocols.at(-1),
         capabilities:{tools:{listChanged:false}},serverInfo:{name:'local-code-graph',version},
         instructions:(fixed?'One project fixed at launch. Omit root. Use graph_status to check its path. ':'Pass an absolute root or repo on each project request. ')+
@@ -173,8 +181,16 @@ export function connection({root}={}) {
     if(method==='resources/templates/list') return ok({resourceTemplates:[]});
     if(method==='prompts/list') return ok({prompts:[]});
     if(method==='tools/call') {
-      try {return ok(await call(params?.name,params?.arguments??{},fixed));}
-      catch(e) {return ok({isError:true,content:[{type:'text',text:'Local Code Graph: '+String(e.message).slice(0,1400)}]});}
+      const start=performance.now();
+      let observed,reply;
+      try {reply=await call(params?.name,params?.arguments??{},fixed,value=>{observed=value;});}
+      catch(e) {reply={isError:true,content:[{type:'text',text:'Local Code Graph: '+String(e.message).slice(0,1400)}]};}
+      try{countCall(client,params?.name,performance.now()-start,observed,reply.isError);}
+      catch{
+        if(!warned)console.error('Local Code Graph: local usage counters unavailable. Check cache access or set LCG_METRICS=0.');
+        warned=true;
+      }
+      return ok(reply);
     }
     return fail(id,-32601,'Method not found');
   };
@@ -187,20 +203,54 @@ async function serveInput(options){
   const handle=connection(options);
   const send=async obj=>{if(obj && !process.stdout.write(JSON.stringify(obj)+'\n')) await once(process.stdout,'drain');};
   process.stdin.setEncoding('utf8');
+  // Serialize each project in arrival order. Allow independent projects to
+  // progress while a large compiler job runs. Replies carry their original IDs.
+  const active=new Map(),queue=[];
+  let failure;
+  const pump=()=>{
+    while(!failure&&active.size<3&&queue.length){
+      const i=queue.findIndex(v=>!active.has(v.key));
+      if(i<0)break;
+      const [{key,input}]=queue.splice(i,1);
+      const job=handle(input).then(send).catch(e=>{failure??=e;}).finally(()=>{
+        active.delete(key);
+        pump();
+      });
+      active.set(key,job);
+    }
+  };
+  const dispatch=async input=>{
+    if(input?.method!=='tools/call'){await send(await handle(input));return;}
+    const arg=input.params?.arguments;
+    const root=options?.root??arg?.root;
+    const key=typeof root==='string'?path.resolve(root):typeof arg?.repo==='string'?arg.repo:'';
+    queue.push({key:process.platform==='win32'?key.toLowerCase():key,input});
+    pump();
+    while(!failure&&queue.length>=32)await Promise.race(active.values());
+    if(failure)throw failure;
+  };
   let pending='',discard=false;
   const max=1024*1024;
-  for await(const chunk of process.stdin) {
-    const parts=chunk.split('\n');
-    for(let i=0;i<parts.length;i++) {
-      if(!discard) pending+=parts[i];
-      if(pending.length>max) {discard=true;pending='';}
-      if(i===parts.length-1) break;
-      if(discard) {discard=false;await send(fail(null,-32600,'Request too large'));continue;}
-      const line=pending.trim();pending='';
-      if(!line) continue;
-      let input;
-      try {input=JSON.parse(line);}catch {await send(fail(null,-32700,'Invalid JSON'));continue;}
-      await send(await handle(input));
+  const flush=async()=>{
+    if(discard){discard=false;await send(fail(null,-32600,'Request too large'));return;}
+    const line=pending.trim();pending='';
+    if(!line)return;
+    let input;
+    try{input=JSON.parse(line);}catch{await send(fail(null,-32700,'Invalid JSON'));return;}
+    await dispatch(input);
+  };
+  try{
+    for await(const chunk of process.stdin){
+      const parts=chunk.split('\n');
+      for(let i=0;i<parts.length;i++){
+        if(!discard)pending+=parts[i];
+        if(pending.length>max){discard=true;pending='';}
+        if(i<parts.length-1)await flush();
+      }
     }
+    if(discard||pending)await flush();
+  }finally{
+    while(active.size)await Promise.all(active.values());
+    if(failure)throw failure;
   }
 }
