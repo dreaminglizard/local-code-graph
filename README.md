@@ -1,5 +1,7 @@
 # Local Code Graph
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/dreaminglizard-local-code-graph-fwaze3?v=25c63260c4d4fcbcd4bdc7be154f9485)](https://m8ven.ai/mcp/dreaminglizard-local-code-graph-fwaze3?s=readme)
+
 **Trace a call from entry point to implementation, right down to the source line.** Local Code Graph is an offline CLI and MCP server for Codex, Antigravity and other coding agents. It builds an incremental SQLite index on your machine. No API key, database service or model is needed to search it.
 
 [Quick start](#quick-start) · [Connect an agent](#connect-an-agent) · [Token benchmarks](benchmarks/README.md) · [한국어](README.ko.md) · [Releases](https://github.com/dreaminglizard/local-code-graph/releases)
